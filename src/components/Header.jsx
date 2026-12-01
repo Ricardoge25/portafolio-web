@@ -86,7 +86,7 @@ export default function Header() {
         <nav
           id="menu-movil"
           aria-label={t("header.navMobile")}
-          className="border-t border-line bg-page lg:hidden"
+          className="absolute inset-x-0 top-full border-y border-line bg-page lg:hidden"
         >
           <ul className="wrapper flex flex-col py-2">
             {navItems.map(({ label, to }) => (
