@@ -7,7 +7,6 @@ export const site = {
   contextLabel: "3 años",
   cvHref: "#",
   githubUrl: "https://github.com/Ricardoge25",
-
 };
 
 // Enlaces de navegación. 

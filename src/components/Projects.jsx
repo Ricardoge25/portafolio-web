@@ -1,7 +1,14 @@
+import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { projects, projectTypes } from "../data/projects";
 import { site } from "../data/site";
-import { findProjectErrors, getListedProjects } from "../utils/projects";
+import {
+  findProjectErrors,
+  getFeaturedProject,
+  getListedProjects,
+} from "../utils/projects";
+import ProjectList from "./ProjectList";
+import ProjectDetail from "./ProjectDetail";
 
 // Aviso solo en desarrollo: si hay un dato mal escrito, aparece en la consola.
 if (import.meta.env.DEV) {
@@ -13,8 +20,16 @@ if (import.meta.env.DEV) {
 
 // Fuera del componente: los datos no cambian mientras la página está abierta
 const listedProjects = getListedProjects(projects);
+const DETAIL_ID = "proyecto-detalle";
 
 export default function Projects() {
+  // Solo se guarda el slug: el proyecto completo se deriva de los datos
+  const [selectedSlug, setSelectedSlug] = useState(
+    () => getFeaturedProject(listedProjects).slug
+  );
+  const selectedProject = listedProjects.find(
+    (project) => project.slug === selectedSlug
+  );
   const total = listedProjects.length;
 
   return (
@@ -57,6 +72,22 @@ export default function Projects() {
             <FiArrowUpRight aria-hidden="true" />
             <span className="sr-only">(se abre en una pestaña nueva)</span>
           </a>
+        </div>
+
+        {/* LISTA Y DETALLE: en dos columnas desde 1024 px */}
+        <div className="grid gap-6 lg:grid-cols-[22.5rem_minmax(0,1fr)] lg:gap-8">
+          <ProjectList
+            projects={listedProjects}
+            types={projectTypes}
+            selectedSlug={selectedSlug}
+            onSelect={setSelectedSlug}
+            detailId={DETAIL_ID}
+          />
+          <ProjectDetail
+            id={DETAIL_ID}
+            project={selectedProject}
+            types={projectTypes}
+          />
         </div>
       </div>
     </section>
