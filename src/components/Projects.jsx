@@ -6,7 +6,6 @@ import {
   findProjectErrors,
   getFeaturedProject,
   getListedProjects,
-  getOutputLabel,
   getProjectStatus,
 } from "../utils/projects";
 import { useMediaQuery } from "../hooks/useMediaQuery";
@@ -25,13 +24,10 @@ if (import.meta.env.DEV) {
 // Fuera del componente: los datos no cambian mientras la página está abierta
 const listedProjects = getListedProjects(projects);
 const featuredProject = getFeaturedProject(listedProjects);
-const otherProjects = listedProjects.filter(
-  (project) => project.slug !== featuredProject.slug
-);
 const DETAIL_ID = "proyecto-detalle";
 
 export default function Projects() {
-  // Escritorio (lg, 64rem): lista y detalle. Debajo: tarjeta y filas.
+  // Escritorio (lg, 64rem): lista y detalle. Debajo: acordeón de filas.
   // Se monta solo una de las dos, así no se duplican ids ni imágenes.
   const isDesktop = useMediaQuery("(min-width: 64rem)");
   // Solo se guarda el slug: el proyecto completo se deriva de los datos
@@ -122,23 +118,13 @@ export default function Projects() {
             />
           </div>
         ) : (
-          // Móvil y tablet: el destacado es una tarjeta grande y los demás,
-          // filas que se expanden
-          <div className="flex flex-col gap-6">
-            <ProjectDetail
-              id={DETAIL_ID}
-              project={featuredProject}
-              types={projectTypes}
-              label={getOutputLabel(listedProjects.indexOf(featuredProject))}
-            />
-            {otherProjects.length > 0 && (
-              <ProjectRows
-                projects={otherProjects}
-                order={listedProjects}
-                types={projectTypes}
-              />
-            )}
-          </div>
+          // Móvil y tablet: todos los proyectos son filas de un acordeón y
+          // el destacado arranca abierto
+          <ProjectRows
+            projects={listedProjects}
+            types={projectTypes}
+            initialSlug={featuredProject.slug}
+          />
         )}
       </div>
     </section>
