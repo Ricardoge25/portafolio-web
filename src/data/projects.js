@@ -19,7 +19,7 @@
 //   demoUrl       URL completa (https://...) o null. Con null no hay "Ver demo".
 //   repoUrl       URL completa del repositorio.
 //   featured      true en UN solo proyecto: el destacado.
-//   hasCaseStudy  Se queda en false hasta que exista la página (fase 7).
+//   hasCaseStudy  true si existe su caso en src/data/caseStudies.js.
 
 export const projectTypes = {
   produccion: { label: "en producción", status: "En producción" },
@@ -42,7 +42,7 @@ export const projects = [
     demoUrl: "https://example.com",
     repoUrl: "https://github.com/Ricardoge25",
     featured: true,
-    hasCaseStudy: false,
+    hasCaseStudy: true,
   },
   {
     slug: "proyecto-2",

@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { FiArrowRight } from "react-icons/fi";
 import { getDisplayUrl, getProjectStatus } from "../utils/projects";
 
 // Piezas que comparten el panel de detalle (escritorio) y las filas
@@ -108,6 +110,15 @@ export function ProjectActions({ project }) {
       >
         Ver código
       </ExternalLink>
+      {project.hasCaseStudy && (
+        <Link
+          to={`/proyectos/${project.slug}`}
+          className={`${BUTTON} gap-1 font-medium text-accent hover:underline`}
+        >
+          Leer caso de estudio
+          <FiArrowRight aria-hidden="true" />
+        </Link>
+      )}
     </div>
   );
 }
