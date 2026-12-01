@@ -14,9 +14,11 @@ const POKE_TICKS = 24;
 // ry es menor que rx porque una celda de texto es más alta que ancha.
 //  - large:   escritorio y tablet (se pinta a 13 px)
 //  - compact: móvil, menos caracteres y letra más grande (se pinta a 16 px)
+//  - small:   sección de contacto, una esfera pequeña (se pinta a 9 px)
 export const SIZES = {
   large: { cols: 116, rows: 68, rx: 36, ry: 22 },
   compact: { cols: 58, rows: 42, rx: 18.5, ry: 11.9 },
+  small: { cols: 36, rows: 22, rx: 14, ry: 8.6 },
 };
 
 /**

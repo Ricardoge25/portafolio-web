@@ -27,6 +27,16 @@
       content="Ingeniero Informático apasionado por crear soluciones tecnológicas. Mira mis proyectos y contáctame."
     />
 
+    <!-- Netlify Forms necesita ver el formulario en el HTML publicado. El de
+        React se envía con fetch, pero este es el que Netlify registra.
+        Los campos deben coincidir con los de src/components/ContactForm.jsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <!-- Tema: se aplica antes de pintar para evitar el parpadeo.
         <html> siempre lleva una clase explícita: "dark" o "light". -->
     <script>
