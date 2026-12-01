@@ -1,64 +1,82 @@
-import ProgressBar from "./ProgressBar";
-import { SiDjango } from "react-icons/si";
-import { FaCodeBranch, FaReact, FaJava, FaAngular, FaNodeJs, FaCode } from "react-icons/fa";
-import { FiDatabase } from "react-icons/fi";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { areas, levels, skills, stackIntro } from "../data/skills";
+import { countByLevel, findSkillErrors } from "../utils/skills";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import SkillFilters from "./SkillFilters";
+import SkillMap from "./SkillMap";
+import SkillTiers from "./SkillTiers";
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.2, // animación en cascada
-    },
-  },
-};
+// Aviso solo en desarrollo: si hay un dato mal escrito, aparece en la consola.
+if (import.meta.env.DEV) {
+  const errors = findSkillErrors(skills, levels, areas);
+  if (errors.length > 0) {
+    console.error(`Revisa src/data/skills.js:\n- ${errors.join("\n- ")}`);
+  }
+}
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
+// Fuera del componente: los datos no cambian mientras la página está abierta
+const counts = countByLevel(skills, levels);
 
 export default function Skills() {
-  return (
-    <section id="Habilidades" className="py-20 px-4 pb-[200px]">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-primary font-semibold text-shadow-10 dark:text-shadow-1 text-center mb-2">
-          HABILIDADES TÉCNICAS
-        </h2>
-        <p className="text-xl text-center font-secondary text-primary mb-20">
-          Tecnología y herramientas que manejo en mis proyectos
-        </p>
+  // Escritorio (lg, 64rem): mapa con filtros. Debajo: grupos por nivel.
+  // Se monta solo una de las dos vistas.
+  const isDesktop = useMediaQuery("(min-width: 64rem)");
+  const [filter, setFilter] = useState("all");
+  // false hasta que el usuario filtra: así no se anuncia nada al cargar
+  const [hasFiltered, setHasFiltered] = useState(false);
 
-        {/* GRID SKILLS animado */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-10 place-items-center"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, amount: 0.3 }}
-        >
-          {[
-            { label: "Python", percent: 75, Icon: FaCode },
-            { label: "Django", percent: 70, Icon: SiDjango },
-            { label: "Git", percent: 70, Icon: FaCodeBranch },
-            { label: "React", percent: 50, Icon: FaReact },
-            { label: "Java", percent: 55, Icon: FaJava },
-            { label: "Bases de Datos", percent: 60, Icon: FiDatabase },
-            { label: "Angular", percent: 25, Icon: FaAngular },
-            { label: "Node.js", percent: 15, Icon: FaNodeJs },
-          ].map(({ label, percent, Icon }, index) => (
-            <motion.div key={index} variants={itemVariants} className="w-full">
-              <ProgressBar label={label} percentage={percent} Icon={Icon} />
-            </motion.div>
-          ))}
-        </motion.div>
+  function handleFilter(next) {
+    setFilter(next);
+    setHasFiltered(true);
+  }
+
+  const header = (
+    <div className="flex flex-col gap-4">
+      <h2
+        id="stack-titulo"
+        className="font-mono text-section font-extrabold tracking-tighter"
+      >
+        {stackIntro.title}
+      </h2>
+      <p className="text-body text-content-soft">
+        {isDesktop ? stackIntro.text : stackIntro.mobileText}
+      </p>
+    </div>
+  );
+
+  return (
+    // -mt-8 pt-8: al navegar a la sección, el título no queda pegado a la barra
+    <section
+      id="Habilidades"
+      aria-labelledby="stack-titulo"
+      className="-mt-8 pt-8 pb-section"
+    >
+      <div className="wrapper">
+        {isDesktop ? (
+          <div className="grid grid-cols-[21.25rem_minmax(0,1fr)] items-start gap-12">
+            <div className="flex flex-col gap-6">
+              {header}
+              <SkillFilters
+                counts={counts}
+                filter={filter}
+                onChange={handleFilter}
+              />
+            </div>
+            <SkillMap skills={skills} filter={filter} />
+            {/* Los lectores de pantalla no ven el atenuado: se lo decimos */}
+            <p className="sr-only" aria-live="polite">
+              {hasFiltered &&
+                `Mostrando ${counts[filter]} tecnologías: ${
+                  filter === "all" ? "todas" : levels[filter].name
+                }.`}
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-10">
+            {header}
+            <SkillTiers skills={skills} />
+          </div>
+        )}
       </div>
     </section>
   );
