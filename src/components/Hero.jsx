@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-scroll";
-import { site, scrollOffset } from "../data/site";
+import { site } from "../data/site";
 import { heroQuestions } from "../data/heroQuestions";
 import StreamedAnswer from "./StreamedAnswer";
 import AsciiSphere from "./AsciiSphere";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useScrollProps } from "../hooks/useScrollProps";
 
 // Halo del color de la página: despeja los textos cuando la esfera pasa por detrás
 // (solo desde sm: en móvil la esfera va debajo, no detrás del texto)
@@ -16,6 +17,7 @@ const FADE_DOWN =
   "[-webkit-mask-image:linear-gradient(to_bottom,#000_65%,transparent)] [mask-image:linear-gradient(to_bottom,#000_45%,transparent)]";
 
 export default function Hero() {
+  const scrollProps = useScrollProps();
   const [activeId, setActiveId] = useState(heroQuestions[0].id);
   // true mientras el "modelo" escribe; la esfera reacciona a esto
   const [speaking, setSpeaking] = useState(false);
@@ -96,9 +98,7 @@ export default function Hero() {
           <Link
             to="Proyectos"
             href="#Proyectos"
-            smooth
-            duration={600}
-            offset={scrollOffset}
+            {...scrollProps}
             className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-4 text-small font-semibold text-on-gradient"
           >
             Ver proyectos
