@@ -12,6 +12,7 @@ export const site = {
 export const navItems = [
   { label: "Proyectos", to: "Proyectos" },
   { label: "Stack", to: "Habilidades" },
+  { label: "Experiencia", to: "Experiencia" },
   { label: "Contacto", to: "Contacto"},
 ];
 
