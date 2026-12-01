@@ -37,4 +37,8 @@ export const navItems = [
 ];
 
 // Compensa la altura de la navegación fija al desplazarse a una sección.
-export const scrollOffset = -72;
+// Cada sección empieza 32 px (pt-8) antes de su título y la barra mide 64 px
+// (móvil y tablet) o 72 px (desde lg). Con estos valores el título queda siempre
+// a 24 px de la barra. Si cambias la altura de la barra, cambia estos números:
+// desplazamiento = -(altura de la barra - 8).
+export const scrollOffsets = { compact: -56, desktop: -64 };

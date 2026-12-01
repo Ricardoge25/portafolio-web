@@ -31,7 +31,10 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-page/80 backdrop-blur">
       <div className="wrapper flex h-16 items-center justify-between lg:h-18">
         {/* LOGO */}
-        <a href="#" className="font-mono text-body font-bold text-content">
+        <a
+          href="#"
+          className="inline-flex min-h-11 items-center font-mono text-body font-bold text-content"
+        >
           {site.handle}
         </a>
 

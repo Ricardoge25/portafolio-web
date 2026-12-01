@@ -12,7 +12,10 @@ export default function CaseNav({ projectName }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-page/80 backdrop-blur">
       <div className="wrapper flex h-16 items-center justify-between gap-4 lg:h-18">
-        <Link to="/" className="font-mono text-body font-bold text-content">
+        <Link
+          to="/"
+          className="inline-flex min-h-11 items-center font-mono text-body font-bold text-content"
+        >
           {site.handle}
         </Link>
 
