@@ -5,7 +5,8 @@ export const site = {
   role: "Full Stack Developer construyendo el camino hacia AI Engineer. Python, Django y React en producción; implementando IA en cada nuevo proyecto.",
   modelLabel: "ricardo-gonzalez-v2",
   contextLabel: "3 años",
-  cvHref: ""
+  githubUrl: "https://github.com/Ricardoge25",
+
 };
 
 // Enlaces de navegación. 
