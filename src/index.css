@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* docs/ y CLAUDE.md son documentación: Tailwind no debe leer clases de ahí */
+@source not "../docs";
+@source not "../CLAUDE.md";
 
 /* Variante `dark:` TEMPORAL: los componentes viejos todavía la usan.
    Se elimina en el último commit de la fase, junto con la paleta vieja. */
