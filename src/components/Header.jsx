@@ -1,33 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
-import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import { navItems, scrollOffset, site } from "../data/site";
+import ThemeToggle from "./ThemeToggle";
 
 // Clases compartidas por los enlaces de la navegaci´n
 const linkClass = 
   "inline-flex min-h-11 cursor-pointer items-center text-small font-medium text-content transition-colors duration-150 ease-out hover:text-accent";
 
 export default function Header() {
-  const [darkMode, setDarkMode] = useState(() => 
-    document.documentElement.classList.contains("dark")
-  );
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleToggleTheme = () => {
-    const next = !darkMode;
-    const root = document.documentElement;
-
-    root.classList.toggle("dark", next);
-    root.classList.toggle("light", !next);
-    setDarkMode(next);    
-
-    // Solo se guarda cuando el usuario elige: sin elección se sigue al sistema
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      /* localStorage no disponible: el cambio vale solo para esta visita */
-    }
-  };
 
   // Escape cierra el menú móvil
   useEffect(() => {
@@ -66,18 +48,7 @@ export default function Header() {
           </nav>
 
           {/* CAMBIO DE TEMA */}
-          <button
-            type="button"
-            onClick={handleToggleTheme}
-            aria-label={darkMode ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised"
-          >
-            {darkMode ? (
-              <FiSun aria-hidden="true" className="text-lg" />
-            ) : (
-              <FiMoon aria-hidden="true" className="text-lg" />
-            )}
-          </button>
+          <ThemeToggle />
 
           {/* DESCARGAR CV (escritorio; en móvil va en el hero) */}
           <a
