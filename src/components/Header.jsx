@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
 import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
-import { navItems, scrollOffset, site } from "../data/site";
+import { navItems, site } from "../data/site";
+import { useScrollProps } from "../hooks/useScrollProps";
 
 // Clases compartidas por los enlaces de la navegaci´n
 const linkClass = 
   "inline-flex min-h-11 cursor-pointer items-center text-small font-medium text-content transition-colors duration-150 ease-out hover:text-accent";
 
 export default function Header() {
+  const scrollProps = useScrollProps();
   const [darkMode, setDarkMode] = useState(() => 
     document.documentElement.classList.contains("dark")
   );
@@ -55,9 +57,7 @@ export default function Header() {
                 key={to}
                 to={to}
                 href={`#${to}`}
-                smooth
-                duration={600}
-                offset={scrollOffset}
+                {...scrollProps}
                 className={linkClass}
               >
                 {label}
@@ -118,9 +118,7 @@ export default function Header() {
                 <Link
                   to={to}
                   href={`#${to}`}
-                  smooth
-                  duration={600}
-                  offset={scrollOffset}
+                  {...scrollProps}
                   className={`${linkClass} w-full`}
                   onClick={() => setMenuOpen(false)}
                 >

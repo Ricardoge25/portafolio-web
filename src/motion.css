@@ -1,0 +1,20 @@
+/* Reduced motion GLOBAL: red de seguridad para todo lo que anime con CSS
+   (transiciones, animaciones, desplazamiento). Se reemplaza la duración por
+   un valor casi nulo en lugar de `none`, para que los eventos `transitionend`
+   y `animationend` sigan disparándose. Lo animado con JavaScript se cubre en
+   main.jsx (MotionConfig) y en useScrollProps (react-scroll). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Al saltar a un ancla (#Proyectos) la barra fija no tapa el título */
+html {
+  scroll-padding-top: 4.5rem;
+}
