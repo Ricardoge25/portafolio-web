@@ -7,6 +7,7 @@ import {
   getFeaturedProject,
   getListedProjects,
   getOutputLabel,
+  getProjectStatus,
 } from "../utils/projects";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import ProjectList from "./ProjectList";
@@ -35,6 +36,14 @@ export default function Projects() {
   const isDesktop = useMediaQuery("(min-width: 64rem)");
   // Solo se guarda el slug: el proyecto completo se deriva de los datos
   const [selectedSlug, setSelectedSlug] = useState(featuredProject.slug);
+  // false hasta que el usuario elige: así ni el fundido ni el anuncio
+  // ocurren al cargar la página
+  const [hasSelected, setHasSelected] = useState(false);
+
+  function handleSelect(slug) {
+    setSelectedSlug(slug);
+    setHasSelected(true);
+  }
   const selectedProject = listedProjects.find(
     (project) => project.slug === selectedSlug
   );
@@ -89,13 +98,27 @@ export default function Projects() {
               projects={listedProjects}
               types={projectTypes}
               selectedSlug={selectedSlug}
-              onSelect={setSelectedSlug}
+              onSelect={handleSelect}
               detailId={DETAIL_ID}
             />
+            {/* Los lectores de pantalla no ven que el panel cambió: se lo
+                decimos. Vacío hasta la primera selección, para no hablar
+                al cargar la página. */}
+            <p className="sr-only" aria-live="polite">
+              {hasSelected &&
+                `Mostrando ${selectedProject.name}. ${getProjectStatus(
+                  selectedProject,
+                  projectTypes
+                )}.`}
+            </p>
+            {/* key: al cambiar de proyecto el panel se vuelve a montar y
+                el fundido se repite */}
             <ProjectDetail
+              key={selectedProject.slug}
               id={DETAIL_ID}
               project={selectedProject}
               types={projectTypes}
+              fade={hasSelected}
             />
           </div>
         ) : (

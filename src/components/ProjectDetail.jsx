@@ -44,12 +44,14 @@ function BrowserFrame({ project }) {
 }
 
 // `label` (opcional): la etiqueta "salida NN"; en escritorio ya la da la lista.
-export default function ProjectDetail({ id, project, types, label }) {
+// `fade`: aparece con fundido (solo después de que el usuario cambia de proyecto,
+// no al cargar la página).
+export default function ProjectDetail({ id, project, types, label, fade }) {
   return (
     // De 1280 px en adelante, captura y texto van lado a lado
     <article
       id={id}
-      className="grid content-center items-center gap-6 rounded-panel border border-line bg-surface p-4 sm:p-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+      className={`${fade ? "motion-safe:animate-panel-in " : ""}grid content-center items-center gap-6 rounded-panel border border-line bg-surface p-4 sm:p-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
     >
       <BrowserFrame project={project} />
 

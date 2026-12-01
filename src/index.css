@@ -175,6 +175,21 @@
   @apply mx-auto w-full max-w-content px-5 sm:px-10;
 }
 
+/* Fundido de 250 ms al cambiar de panel. Se usa siempre con `motion-safe:`
+   (motion-safe:animate-panel-in): con reduced motion no se anima. */
+@theme {
+  --animate-panel-in: panel-in 250ms ease-out;
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
 /* ==========================================================================
   LEGACY: paleta y fuentes viejas. Se eliminan en el último commit de la fase,
   cuando ningún componente las use.

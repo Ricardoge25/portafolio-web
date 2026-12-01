@@ -37,14 +37,20 @@ export default function ProjectRows({ projects, order, types }) {
                 </span>
                 <FiChevronDown
                   aria-hidden="true"
-                  className={`size-5 shrink-0 text-content-muted transition-transform duration-150 ease-out ${
+                  className={`size-5 shrink-0 text-content-muted transition-transform duration-150 ease-out motion-reduce:transition-none ${
                     open ? "rotate-180" : ""
                   }`}
                 />
               </button>
             </h3>
 
-            <div id={panelId} hidden={!open} className="flex flex-col gap-4 pb-5">
+            {/* Con `hidden` el panel pasa de display:none a visible y el fundido
+                se reinicia solo cada vez que se abre */}
+            <div
+              id={panelId}
+              hidden={!open}
+              className="flex flex-col gap-4 pb-5 motion-safe:animate-panel-in"
+            >
               <p className="text-body text-content-soft">{project.summary}</p>
               <StackChips stack={project.stack} />
               <ProjectActions project={project} />
