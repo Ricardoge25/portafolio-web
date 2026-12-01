@@ -6,9 +6,12 @@ import {
   findProjectErrors,
   getFeaturedProject,
   getListedProjects,
+  getOutputLabel,
 } from "../utils/projects";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import ProjectList from "./ProjectList";
 import ProjectDetail from "./ProjectDetail";
+import ProjectRows from "./ProjectRows";
 
 // Aviso solo en desarrollo: si hay un dato mal escrito, aparece en la consola.
 if (import.meta.env.DEV) {
@@ -20,13 +23,18 @@ if (import.meta.env.DEV) {
 
 // Fuera del componente: los datos no cambian mientras la página está abierta
 const listedProjects = getListedProjects(projects);
+const featuredProject = getFeaturedProject(listedProjects);
+const otherProjects = listedProjects.filter(
+  (project) => project.slug !== featuredProject.slug
+);
 const DETAIL_ID = "proyecto-detalle";
 
 export default function Projects() {
+  // Escritorio (lg, 64rem): lista y detalle. Debajo: tarjeta y filas.
+  // Se monta solo una de las dos, así no se duplican ids ni imágenes.
+  const isDesktop = useMediaQuery("(min-width: 64rem)");
   // Solo se guarda el slug: el proyecto completo se deriva de los datos
-  const [selectedSlug, setSelectedSlug] = useState(
-    () => getFeaturedProject(listedProjects).slug
-  );
+  const [selectedSlug, setSelectedSlug] = useState(featuredProject.slug);
   const selectedProject = listedProjects.find(
     (project) => project.slug === selectedSlug
   );
@@ -75,20 +83,40 @@ export default function Projects() {
         </div>
 
         {/* LISTA Y DETALLE: en dos columnas desde 1024 px */}
-        <div className="grid gap-6 lg:grid-cols-[22.5rem_minmax(0,1fr)] lg:gap-8">
-          <ProjectList
-            projects={listedProjects}
-            types={projectTypes}
-            selectedSlug={selectedSlug}
-            onSelect={setSelectedSlug}
-            detailId={DETAIL_ID}
-          />
-          <ProjectDetail
-            id={DETAIL_ID}
-            project={selectedProject}
-            types={projectTypes}
-          />
-        </div>
+        {isDesktop ? (
+          <div className="grid grid-cols-[22.5rem_minmax(0,1fr)] gap-8">
+            <ProjectList
+              projects={listedProjects}
+              types={projectTypes}
+              selectedSlug={selectedSlug}
+              onSelect={setSelectedSlug}
+              detailId={DETAIL_ID}
+            />
+            <ProjectDetail
+              id={DETAIL_ID}
+              project={selectedProject}
+              types={projectTypes}
+            />
+          </div>
+        ) : (
+          // Móvil y tablet: el destacado es una tarjeta grande y los demás,
+          // filas que se expanden
+          <div className="flex flex-col gap-6">
+            <ProjectDetail
+              id={DETAIL_ID}
+              project={featuredProject}
+              types={projectTypes}
+              label={getOutputLabel(listedProjects.indexOf(featuredProject))}
+            />
+            {otherProjects.length > 0 && (
+              <ProjectRows
+                projects={otherProjects}
+                order={listedProjects}
+                types={projectTypes}
+              />
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

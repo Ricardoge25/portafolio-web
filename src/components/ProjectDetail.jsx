@@ -1,21 +1,9 @@
 import { getDisplayUrl, getProjectStatus } from "../utils/projects";
+import { ProjectActions, StackChips } from "./ProjectParts";
 
 // Fondo de puntos para el marco cuando todavía no hay captura
 const DOTS =
   "bg-[radial-gradient(var(--theme-line)_1px,transparent_1px)] bg-size-[14px_14px]";
-
-const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-full px-5 text-small";
-
-// Enlace externo: abre otra pestaña y lo avisa a los lectores de pantalla
-function ExternalLink({ href, className, children }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
-      {children}
-      <span className="sr-only"> (se abre en una pestaña nueva)</span>
-    </a>
-  );
-}
 
 // Marco de navegador con la captura del proyecto
 function BrowserFrame({ project }) {
@@ -55,7 +43,8 @@ function BrowserFrame({ project }) {
   );
 }
 
-export default function ProjectDetail({ id, project, types }) {
+// `label` (opcional): la etiqueta "salida NN"; en escritorio ya la da la lista.
+export default function ProjectDetail({ id, project, types, label }) {
   return (
     // De 1280 px en adelante, captura y texto van lado a lado
     <article
@@ -65,6 +54,9 @@ export default function ProjectDetail({ id, project, types }) {
       <BrowserFrame project={project} />
 
       <div className="flex flex-col gap-4">
+        {label && (
+          <p className="font-mono text-meta text-content-muted">{label}</p>
+        )}
         {/* El punto con gradiente marca que hay una demo para probar */}
         <p className="flex items-center gap-2 text-small text-content-soft">
           <span
@@ -81,33 +73,8 @@ export default function ProjectDetail({ id, project, types }) {
         <h3 className="text-feature font-semibold">{project.name}</h3>
         <p className="text-body text-content-soft">{project.description}</p>
 
-        <ul aria-label="Tecnologías" className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-line-strong px-3 py-1 font-mono text-meta text-content-soft"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-wrap gap-3">
-          {project.demoUrl && (
-            <ExternalLink
-              href={project.demoUrl}
-              className={`${BUTTON} bg-linear-to-r from-gradient-start to-gradient-end font-semibold text-on-gradient`}
-            >
-              Ver demo
-            </ExternalLink>
-          )}
-          <ExternalLink
-            href={project.repoUrl}
-            className={`${BUTTON} border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised`}
-          >
-            Ver código
-          </ExternalLink>
-        </div>
+        <StackChips stack={project.stack} />
+        <ProjectActions project={project} />
       </div>
     </article>
   );

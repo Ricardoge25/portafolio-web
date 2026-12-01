@@ -1,3 +1,5 @@
+import { getOutputLabel } from "../utils/projects";
+
 // Lista de proyectos seleccionables. No guarda estado: recibe cuál está
 // seleccionado y avisa a su padre cuando el usuario elige otro.
 export default function ProjectList({
@@ -26,7 +28,7 @@ export default function ProjectList({
               }`}
             >
               <span className="flex justify-between gap-4 font-mono text-meta text-content-muted">
-                <span>salida {String(index + 1).padStart(2, "0")}</span>
+                <span>{getOutputLabel(index)}</span>
                 <span>{types[project.type].label}</span>
               </span>
               <span className="text-block font-semibold text-content">

@@ -17,6 +17,11 @@ export function getFeaturedProject(projects) {
   return projects.find((project) => project.featured) ?? projects[0];
 }
 
+// Etiqueta de orden por impacto: posición 0 -> "salida 01".
+export function getOutputLabel(index) {
+  return `salida ${String(index + 1).padStart(2, "0")}`;
+}
+
 // Texto de estado: el propio del proyecto o, si no tiene, el de su tipo.
 export function getProjectStatus(project, types) {
   return project.status ?? types[project.type].status;
