@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { logMarks } from "../data/experience";
+import { useContent } from "../i18n/useContent";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { buildProgressBar } from "../utils/experience";
+import { useTranslation } from "react-i18next";
 
 // Piezas que comparten la vista de escritorio (línea de tiempo y paneles)
 // y la de móvil y tablet (acordeón).
@@ -15,6 +16,7 @@ const BAR_STILL_STEP = 9;
 // y con prefers-reduced-motion. Es decorativa: los lectores de pantalla solo
 // oyen "entrenando".
 export function TrainingBar() {
+  const { t } = useTranslation();
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [step, setStep] = useState(BAR_STILL_STEP);
   const [inView, setInView] = useState(true);
@@ -39,7 +41,7 @@ export function TrainingBar() {
 
   return (
     <p ref={ref} className="mt-2 text-accent">
-      entrenando{" "}
+      {t("experience.training")}{" "}
       <span aria-hidden="true">
         {buildProgressBar(reducedMotion ? BAR_STILL_STEP : step, BAR_WIDTH)}
       </span>
@@ -50,6 +52,8 @@ export function TrainingBar() {
 // Líneas del registro (training.log). Cada símbolo se acompaña de su
 // significado para los lectores de pantalla.
 export function EpochLog({ epoch }) {
+  const { logMarks } = useContent();
+
   return (
     <div className="flex flex-col gap-1 font-mono text-small">
       <ul className="flex flex-col gap-2">
@@ -75,8 +79,10 @@ export function EpochLog({ epoch }) {
 }
 
 export function EpochStack({ stack }) {
+  const { t } = useTranslation();
+
   return (
-    <ul aria-label="Tecnologías" className="flex flex-wrap gap-2">
+    <ul aria-label={t("experience.technologies")} className="flex flex-wrap gap-2">
       {stack.map((tech) => (
         <li
           key={tech}

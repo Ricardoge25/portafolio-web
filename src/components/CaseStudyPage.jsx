@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router";
-import { caseStudies } from "../data/caseStudies";
-import { projects, projectTypes } from "../data/projects";
+import { useTranslation } from "react-i18next";
+import { caseStudies as spanishCaseStudies } from "../data/caseStudies";
+import { projects as spanishProjects } from "../data/projects";
 import { getListedProjects, getProjectStatus } from "../utils/projects";
 import {
   findCaseStudyErrors,
   getCaseStudy,
   getNextProject,
 } from "../utils/caseStudy";
+import { useContent } from "../i18n/useContent";
 import CaseNav from "./CaseNav";
 import { ProjectActions } from "./ProjectParts";
 import {
@@ -20,15 +22,14 @@ import {
   CaseResults,
 } from "./CaseSections";
 
-// Aviso solo en desarrollo: datos del caso mal escritos.
+// Aviso solo en desarrollo: datos del caso mal escritos (se revisa el español,
+// que es la fuente).
 if (import.meta.env.DEV) {
-  const errors = findCaseStudyErrors(projects, caseStudies);
+  const errors = findCaseStudyErrors(spanishProjects, spanishCaseStudies);
   if (errors.length > 0) {
     console.error(`Revisa src/data/caseStudies.js:\n- ${errors.join("\n- ")}`);
   }
 }
-
-const listedProjects = getListedProjects(projects);
 
 // Dato de la cabecera: etiqueta mono y valor
 function Meta({ label, children }) {
@@ -41,21 +42,23 @@ function Meta({ label, children }) {
 }
 
 function CaseNotFound() {
+  const { t } = useTranslation();
+
   return (
     <>
-      <CaseNav projectName="no encontrado" />
+      <CaseNav projectName={t("caseStudy.notFoundCrumb")} />
       <main className="wrapper flex flex-col items-start gap-4 py-section">
         <h1 className="font-mono text-section font-extrabold tracking-tighter">
-          Este caso de estudio no existe
+          {t("caseStudy.notFoundTitle")}
         </h1>
         <p className="text-body text-content-soft">
-          La dirección no coincide con ningún proyecto. Vuelve a la lista y elige uno.
+          {t("caseStudy.notFoundText")}
         </p>
         <Link
           to={{ pathname: "/", hash: "#Proyectos" }}
           className="inline-flex min-h-11 items-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-5 text-small font-semibold text-on-gradient"
         >
-          Ver proyectos
+          {t("caseStudy.viewProjects")}
         </Link>
       </main>
     </>
@@ -64,20 +67,23 @@ function CaseNotFound() {
 
 export default function CaseStudyPage() {
   const { slug } = useParams();
+  const { t, i18n } = useTranslation();
+  const { projects, projectTypes, caseStudies } = useContent();
   const project = projects.find((item) => item.slug === slug);
   const study = project ? getCaseStudy(caseStudies, slug) : null;
   const headingRef = useRef(null);
 
-  // Título de la pestaña propio de la página
+  // Título de la pestaña propio de la página, en el idioma activo. Al salir
+  // se devuelve el título general de ese idioma.
   useEffect(() => {
-    const previous = document.title;
-    document.title = project && study
-      ? `${project.name}: caso de estudio | Ricardo González`
-      : `Caso no encontrado | Ricardo González`;
+    document.title =
+      project && study
+        ? t("caseStudy.pageTitle", { name: project.name })
+        : t("caseStudy.notFoundTab");
     return () => {
-      document.title = previous;
+      document.title = i18n.t("meta.title");
     };
-  }, [project, study]);
+  }, [project, study, t, i18n]);
 
   // Al llegar desde otra ruta, el foco va al título: el lector de pantalla
   // anuncia la página nueva y el teclado empieza arriba
@@ -87,6 +93,7 @@ export default function CaseStudyPage() {
 
   if (!project || !study) return <CaseNotFound />;
 
+  const listedProjects = getListedProjects(projects);
   const nextProject = getNextProject(listedProjects, slug);
   const nextIndex = listedProjects.findIndex((item) => item.slug === nextProject.slug);
 
@@ -121,10 +128,10 @@ export default function CaseStudyPage() {
 
             <div className="flex flex-col gap-6">
               <dl className="grid grid-cols-2 gap-x-7 gap-y-5">
-                <Meta label="rol">{study.role}</Meta>
-                <Meta label="duración">{study.duration}</Meta>
+                <Meta label={t("caseStudy.role")}>{study.role}</Meta>
+                <Meta label={t("caseStudy.duration")}>{study.duration}</Meta>
                 <div className="col-span-2">
-                  <Meta label="stack">{project.stack.join(", ")}</Meta>
+                  <Meta label={t("caseStudy.stack")}>{project.stack.join(", ")}</Meta>
                 </div>
               </dl>
               <ProjectActions project={project} />

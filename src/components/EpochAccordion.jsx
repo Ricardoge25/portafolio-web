@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { experienceIntro } from "../data/experience";
 import { getEpochLabel } from "../utils/experience";
+import { useContent } from "../i18n/useContent";
 import { EpochLog, EpochStack } from "./EpochParts";
+import { useTranslation } from "react-i18next";
 
 function dotClass(epoch, open) {
   if (open) return "bg-linear-to-br from-gradient-start to-gradient-end";
@@ -14,6 +15,8 @@ function dotClass(epoch, open) {
 // con grid-template-rows (0fr -> 1fr); mientras está cerrado, `inert` saca
 // el contenido del teclado y de los lectores de pantalla.
 export default function EpochAccordion({ epochs, allEpochs, initialId }) {
+  const { t } = useTranslation();
+  const { experienceIntro } = useContent();
   const [openId, setOpenId] = useState(initialId);
   // Lo más reciente arriba, como en el lienzo
   const ordered = [...epochs].reverse();
@@ -41,7 +44,7 @@ export default function EpochAccordion({ epochs, allEpochs, initialId }) {
                 className="flex min-h-11 w-full cursor-pointer flex-col items-start gap-0.5 text-left"
               >
                 <span className="font-mono text-meta text-content-muted">
-                  {getEpochLabel(allEpochs, epoch)}, {epoch.when}
+                  {getEpochLabel(allEpochs, epoch, t("experience.epoch"))}, {epoch.when}
                 </span>
                 <span className="text-body font-semibold text-content">
                   {epoch.role}
@@ -69,7 +72,7 @@ export default function EpochAccordion({ epochs, allEpochs, initialId }) {
                 <div className="flex flex-col gap-4 pt-3 pb-2">
                   <div className="rounded-panel border border-line bg-surface p-4">
                     <p className="mb-3 font-mono text-meta text-content-muted">
-                      training.log
+                      {t("experience.log")}
                     </p>
                     <EpochLog epoch={epoch} />
                   </div>

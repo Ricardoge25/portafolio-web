@@ -1,4 +1,4 @@
-import { contact } from "../data/site";
+import { useContent } from "../i18n/useContent";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import AsciiSphere from "./AsciiSphere";
 import ContactForm from "./ContactForm";
@@ -7,6 +7,7 @@ const PILL =
   "inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-small text-content transition-colors duration-150 ease-out hover:bg-raised";
 
 export default function Contact() {
+  const { contact } = useContent();
   // La esfera pequeña es parte del diseño de escritorio; en móvil no cabe
   const isDesktop = useMediaQuery("(min-width: 64rem)");
 

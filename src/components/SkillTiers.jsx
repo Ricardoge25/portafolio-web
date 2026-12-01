@@ -1,5 +1,5 @@
-import { levels } from "../data/skills";
 import { groupSkillsByLevel } from "../utils/skills";
+import { useTranslation } from "react-i18next";
 
 const RAMP_COLOR = {
   produccion: "text-accent",
@@ -9,7 +9,8 @@ const RAMP_COLOR = {
 
 // Stack para móvil y tablet: el mapa no cabe, así que el nivel manda y la
 // posición desaparece. Muestra los tres niveles, sin filtros.
-export default function SkillTiers({ skills }) {
+export default function SkillTiers({ skills, levels }) {
+  const { t } = useTranslation();
   const tiers = groupSkillsByLevel(skills, levels);
 
   return (
@@ -33,7 +34,7 @@ export default function SkillTiers({ skills }) {
           </div>
 
           <ul
-            aria-label={`Tecnologías: ${level.name}`}
+            aria-label={t("skills.tierLabel", { level: level.name })}
             className="flex flex-wrap gap-2"
           >
             {items.map(({ name }) => (

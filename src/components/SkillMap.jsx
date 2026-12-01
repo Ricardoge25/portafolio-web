@@ -1,5 +1,5 @@
-import { areas, levels } from "../data/skills";
 import { getAreaLabels, getMapPoints } from "../utils/skills";
+import { useTranslation } from "react-i18next";
 
 // Fondo de puntos del "espacio de embeddings"
 const DOTS =
@@ -24,7 +24,8 @@ const MARKER = {
 
 // Mapa del stack para escritorio. Las posiciones se calculan en
 // utils/skills.js; aquí solo se dibujan. `filter` atenúa lo que no coincide.
-export default function SkillMap({ skills, filter }) {
+export default function SkillMap({ skills, levels, areas, filter }) {
+  const { t } = useTranslation();
   const points = getMapPoints(skills, levels, areas);
   const areaLabels = getAreaLabels(skills, areas);
 
@@ -59,7 +60,7 @@ export default function SkillMap({ skills, filter }) {
       ))}
 
       {/* La lista real: cada punto dice su nivel a los lectores de pantalla */}
-      <ul aria-label="Tecnologías por área y nivel">
+      <ul aria-label={t("skills.mapLabel")}>
         {points.map(({ name, level, area, x, y }) => {
           const marker = MARKER[level];
           const dimmed = filter !== "all" && filter !== level;

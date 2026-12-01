@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { getDisplayUrl, getOutputLabel } from "../utils/projects";
 import { getProgressBar } from "../utils/caseStudy";
 import CaseArchitecture from "./CaseArchitecture";
+import { useTranslation } from "react-i18next";
 
 // Secciones de la página de caso de estudio.
 
@@ -42,6 +43,8 @@ function CaseSection({ id, title, intro, stacked = false, children }) {
 
 // Marco de navegador con la captura principal (2400 × 1500)
 export function CaseHeroFrame({ project, image }) {
+  const { t } = useTranslation();
+
   return (
     <div className="overflow-hidden rounded-panel border border-line bg-surface">
       <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
@@ -59,7 +62,7 @@ export function CaseHeroFrame({ project, image }) {
       {image ? (
         <img
           src={image}
-          alt={`Pantalla principal de ${project.name}`}
+          alt={t("caseStudy.heroAlt", { name: project.name })}
           width="2400"
           height="1500"
           className="aspect-16/10 h-auto w-full object-cover"
@@ -68,7 +71,7 @@ export function CaseHeroFrame({ project, image }) {
         <div
           className={`flex aspect-16/10 flex-col items-center justify-center gap-2 p-4 text-center font-mono text-meta text-content-muted ${DOTS}`}
         >
-          <span className="text-content-soft">[Captura principal: la pantalla más representativa]</span>
+          <span className="text-content-soft">{t("caseStudy.heroPlaceholder")}</span>
           <span>2400 × 1500, .webp</span>
         </div>
       )}
@@ -77,8 +80,10 @@ export function CaseHeroFrame({ project, image }) {
 }
 
 export function CaseProblem({ problem }) {
+  const { t } = useTranslation();
+
   return (
-    <CaseSection id="problema" title="El problema">
+    <CaseSection id="problema" title={t("caseStudy.problem")}>
       <div className="flex max-w-170 flex-col gap-5">
         <p className="text-lead">{problem.text}</p>
         <p className="text-body text-content-soft">{problem.constraints}</p>
@@ -88,11 +93,13 @@ export function CaseProblem({ problem }) {
 }
 
 export function CaseArchitectureSection({ architecture }) {
+  const { t } = useTranslation();
+
   return (
     <CaseSection
       id="arquitectura"
-      title="Arquitectura"
-      intro="Toca cada componente para ver por qué está ahí."
+      title={t("caseStudy.architecture")}
+      intro={t("caseStudy.architectureIntro")}
       stacked
     >
       <CaseArchitecture architecture={architecture} />
@@ -101,8 +108,10 @@ export function CaseArchitectureSection({ architecture }) {
 }
 
 export function CaseDecisions({ decisions }) {
+  const { t } = useTranslation();
+
   return (
-    <CaseSection id="decisiones" title="Decisiones técnicas">
+    <CaseSection id="decisiones" title={t("caseStudy.decisions")}>
       <ol className="flex flex-col">
         {decisions.map((decision, index) => (
           <li
@@ -117,7 +126,7 @@ export function CaseDecisions({ decisions }) {
               <h3 className="text-block font-semibold">{decision.title}</h3>
               <p className="text-body text-content-soft">{decision.why}</p>
               <p className="font-mono text-meta text-content-muted">
-                costo: <span className="text-content-soft">{decision.cost}</span>
+                {t("caseStudy.cost")}: <span className="text-content-soft">{decision.cost}</span>
               </p>
             </div>
           </li>
@@ -155,11 +164,13 @@ function Shot({ shot }) {
 }
 
 export function CaseResults({ results, shots }) {
+  const { t } = useTranslation();
+
   return (
     <CaseSection
       id="resultado"
-      title="Resultado"
-      intro="Solo cifras reales y verificables. Donde no hay cifra, una frase concreta."
+      title={t("caseStudy.results")}
+      intro={t("caseStudy.resultsIntro")}
       stacked
     >
       <ul className="grid gap-6 md:grid-cols-3">
@@ -187,20 +198,25 @@ export function CaseResults({ results, shots }) {
 }
 
 export function CaseLearned({ learned }) {
+  const { t } = useTranslation();
+    const total = 12;
+
   return (
-    <CaseSection id="aprendi" title="Lo que aprendí">
+    <CaseSection id="aprendi" title={t("caseStudy.learned")}>
       <div className="grid gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <h3 className="text-block font-semibold">Lo que haría distinto</h3>
+          <h3 className="text-block font-semibold">{t("caseStudy.different")}</h3>
           <p className="text-body text-content-soft">{learned.different}</p>
         </div>
         <div className="flex flex-col gap-2">
-          <h3 className="text-block font-semibold">Siguiente versión</h3>
+          <h3 className="text-block font-semibold">{t("caseStudy.next")}</h3>
           <p className="text-body text-content-soft">{learned.next}</p>
           <p className="font-mono text-meta text-accent">
-            <span aria-hidden="true">entrenando {getProgressBar(learned.progress)}</span>
+            <span aria-hidden="true">
+              {t("caseStudy.training")} {getProgressBar(learned.progress, total)}
+            </span>
             <span className="sr-only">
-              Siguiente versión en progreso: {learned.progress} de 12
+              {t("caseStudy.progress", { done: learned.progress, total })}
             </span>
           </p>
         </div>
@@ -212,24 +228,25 @@ export function CaseLearned({ learned }) {
 // Cierre: volver y "siguiente salida". Si el siguiente proyecto no tiene
 // caso de estudio, el enlace lleva a la lista de proyectos.
 export function CaseFooterNav({ next, nextIndex }) {
+  const { t } = useTranslation();
   const to = next.hasCaseStudy
     ? `/proyectos/${next.slug}`
     : { pathname: "/", hash: "#Proyectos" };
 
   return (
     <nav
-      aria-label="Más proyectos"
+      aria-label={t("caseStudy.moreProjects")}
       className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8"
     >
       <Link
         to={{ pathname: "/", hash: "#Proyectos" }}
         className="inline-flex min-h-11 items-center text-body text-content-soft hover:text-accent"
       >
-        Volver a proyectos
+        {t("caseStudy.back")}
       </Link>
       <Link to={to} className="group flex flex-col items-end gap-0.5">
         <span className="font-mono text-meta text-content-muted">
-          siguiente {getOutputLabel(nextIndex)}
+          {t("caseStudy.nextOutput")} {getOutputLabel(nextIndex, t("projects.output"))}
         </span>
         <span className="text-block font-semibold group-hover:text-accent">
           {next.name}

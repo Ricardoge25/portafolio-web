@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { areas, levels, skills, stackIntro } from "../data/skills";
+import { areas, levels, skills } from "../data/skills";
 import { countByLevel, findSkillErrors } from "../utils/skills";
+import { useContent } from "../i18n/useContent";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import SkillFilters from "./SkillFilters";
 import SkillMap from "./SkillMap";
 import SkillTiers from "./SkillTiers";
+import { useTranslation } from "react-i18next";
 
 // Aviso solo en desarrollo: si hay un dato mal escrito, aparece en la consola.
+// Se revisa el español, que es la fuente.
 if (import.meta.env.DEV) {
   const errors = findSkillErrors(skills, levels, areas);
   if (errors.length > 0) {
@@ -14,10 +17,12 @@ if (import.meta.env.DEV) {
   }
 }
 
-// Fuera del componente: los datos no cambian mientras la página está abierta
-const counts = countByLevel(skills, levels);
-
 export default function Skills() {
+  // Datos y textos en el idioma activo
+  const { t } = useTranslation();
+  const { stackIntro, levels: localizedLevels, areas: localizedAreas, skills: localizedSkills } = useContent();
+  const counts = countByLevel(localizedSkills, localizedLevels);
+
   // Escritorio (lg, 64rem): mapa con filtros. Debajo: grupos por nivel.
   // Se monta solo una de las dos vistas.
   const isDesktop = useMediaQuery("(min-width: 64rem)");
@@ -60,21 +65,31 @@ export default function Skills() {
                 counts={counts}
                 filter={filter}
                 onChange={handleFilter}
+                levels={localizedLevels}
               />
             </div>
-            <SkillMap skills={skills} filter={filter} />
+            <SkillMap
+              skills={localizedSkills}
+              levels={localizedLevels}
+              areas={localizedAreas}
+              filter={filter}
+            />
             {/* Los lectores de pantalla no ven el atenuado: se lo decimos */}
             <p className="sr-only" aria-live="polite">
               {hasFiltered &&
-                `Mostrando ${counts[filter]} tecnologías: ${
-                  filter === "all" ? "todas" : levels[filter].name
-                }.`}
+                t("skills.showing", {
+                  total: counts[filter],
+                  what:
+                    filter === "all"
+                      ? t("skills.all")
+                      : localizedLevels[filter].name,
+                })}
             </p>
           </div>
         ) : (
           <div className="flex flex-col gap-10">
             {header}
-            <SkillTiers skills={skills} />
+            <SkillTiers skills={localizedSkills} levels={localizedLevels} />
           </div>
         )}
       </div>

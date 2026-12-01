@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getArchitectureNodes } from "../utils/caseStudy";
+import { useTranslation } from "react-i18next";
 
 // Diagrama interactivo: al elegir un componente, el panel "inspeccionar"
 // explica por qué está ahí y qué alternativa se descartó.
@@ -35,6 +36,7 @@ function Node({ node, selected, onPick }) {
 }
 
 export default function CaseArchitecture({ architecture }) {
+  const { t } = useTranslation();
   const nodes = getArchitectureNodes(architecture);
   const [selectedId, setSelectedId] = useState(architecture.api.id);
   const selected = nodes.find((node) => node.id === selectedId);
@@ -76,14 +78,14 @@ export default function CaseArchitecture({ architecture }) {
         className="overflow-hidden rounded-panel border border-line bg-surface"
       >
         <p className="border-b border-line px-4 py-3 font-mono text-meta text-content-muted">
-          inspeccionar: {selected.kind}
+          {t("caseStudy.inspect")}: {selected.kind}
           <span className="hidden lg:inline"> · {architecture.host}</span>
         </p>
         <div className="flex flex-col gap-3 p-5">
           <h3 className="text-block font-semibold">{selected.name}</h3>
           <p className="text-body text-content-soft">{selected.why}</p>
           <p className="font-mono text-meta text-content-muted">
-            alternativa descartada:{" "}
+            {t("caseStudy.discarded")}:{" "}
             <span className="text-content">{selected.alt}</span>
           </p>
         </div>

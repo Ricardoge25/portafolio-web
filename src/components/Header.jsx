@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
 import { FiMenu, FiX } from "react-icons/fi";
-import { navItems, site } from "../data/site";
+import { useContent } from "../i18n/useContent";
 import { useScrollProps } from "../hooks/useScrollProps";
 import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
+import { useTranslation } from "react-i18next";
 
 // Clases compartidas por los enlaces de la navegaci´n
 const linkClass = 
@@ -11,6 +13,8 @@ const linkClass =
 
 export default function Header() {
   const scrollProps = useScrollProps();
+  const { t } = useTranslation();
+  const { site, navItems } = useContent();
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Escape cierra el menú móvil
@@ -33,7 +37,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2 lg:gap-8">
           {/* NAVEGACIÓN DE ESCRITORIO */}
-          <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={t("header.nav")} className="hidden items-center gap-8 lg:flex">
             {navItems.map(({ label, to }) => (
               <Link
                 key={to}
@@ -47,7 +51,8 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* CAMBIO DE TEMA */}
+          {/* IDIOMA Y TEMA */}
+          <LanguageToggle />
           <ThemeToggle />
 
           {/* DESCARGAR CV (escritorio; en móvil va en el hero) */}
@@ -55,14 +60,14 @@ export default function Header() {
             href={site.cvHref}
             className="hidden min-h-11 items-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-5 text-small font-semibold text-on-gradient lg:inline-flex"
           >
-            Descargar CV
+            {t("header.downloadCv")}
           </a>
 
           {/* BOTÓN DEL MENÚ MÓVIL */}
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
             className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-content lg:hidden"
@@ -80,7 +85,7 @@ export default function Header() {
       {menuOpen && (
         <nav
           id="menu-movil"
-          aria-label="Principal (móvil)"
+          aria-label={t("header.navMobile")}
           className="border-t border-line bg-page lg:hidden"
         >
           <ul className="wrapper flex flex-col py-2">

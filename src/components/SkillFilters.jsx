@@ -1,4 +1,4 @@
-import { levels } from "../data/skills";
+import { useTranslation } from "react-i18next";
 
 // Color de la rampa ASCII de cada filtro (tokens, sin colores fijos)
 const RAMP_COLOR = {
@@ -9,12 +9,13 @@ const RAMP_COLOR = {
 };
 
 // Filtros por nivel. No guarda estado: el padre decide cuál está activo.
-export default function SkillFilters({ counts, filter, onChange }) {
+export default function SkillFilters({ counts, filter, onChange, levels }) {
+  const { t } = useTranslation();
   const options = [
     {
       key: "all",
-      name: "Todo",
-      hint: `Las ${counts.all} tecnologías`,
+      name: t("skills.filterAll"),
+      hint: t("skills.allHint", { total: counts.all }),
       ramp: "····",
     },
     ...Object.entries(levels).map(([key, level]) => ({
@@ -26,7 +27,7 @@ export default function SkillFilters({ counts, filter, onChange }) {
   ];
 
   return (
-    <div role="group" aria-label="Filtrar por nivel" className="flex flex-col gap-2">
+    <div role="group" aria-label={t("skills.filterLabel")} className="flex flex-col gap-2">
       {options.map(({ key, name, hint, ramp }) => {
         const selected = filter === key;
 

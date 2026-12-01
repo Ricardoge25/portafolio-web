@@ -18,8 +18,9 @@ export function getFeaturedProject(projects) {
 }
 
 // Etiqueta de orden por impacto: posición 0 -> "salida 01".
-export function getOutputLabel(index) {
-  return `salida ${String(index + 1).padStart(2, "0")}`;
+// `word` es la palabra del idioma activo ("salida", "output").
+export function getOutputLabel(index, word = "salida") {
+  return `${word} ${String(index + 1).padStart(2, "0")}`;
 }
 
 // Texto de estado: el propio del proyecto o, si no tiene, el de su tipo.

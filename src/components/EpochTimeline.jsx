@@ -1,6 +1,7 @@
-import { experienceIntro } from "../data/experience";
 import { getEpochLabel } from "../utils/experience";
+import { useContent } from "../i18n/useContent";
 import { EpochLog, EpochStack } from "./EpochParts";
+import { useTranslation } from "react-i18next";
 
 // El punto marca el estado: seleccionada (gradiente), actual (punteado) o
 // una época pasada (anillo).
@@ -22,6 +23,8 @@ export default function EpochTimeline({
   panelId,
   hasSelected,
 }) {
+  const { t } = useTranslation();
+  const { experienceIntro } = useContent();
   const selected = epochs.find((epoch) => epoch.id === selectedId);
 
   return (
@@ -56,7 +59,7 @@ export default function EpochTimeline({
                   className={`size-6 shrink-0 rounded-full ${dotClass(epoch, isSelected)}`}
                 />
                 <span className="font-mono text-meta text-content-muted">
-                  {getEpochLabel(allEpochs, epoch)}, {epoch.when}
+                  {getEpochLabel(allEpochs, epoch, t("experience.epoch"))}, {epoch.when}
                 </span>
                 <span
                   className={`text-block font-semibold ${
@@ -83,8 +86,8 @@ export default function EpochTimeline({
       >
         <div className="overflow-hidden rounded-panel border border-line bg-surface">
           <div className="flex justify-between border-b border-line px-5 py-3 font-mono text-meta text-content-muted">
-            <span>training.log</span>
-            <span>{getEpochLabel(allEpochs, selected)}</span>
+            <span>{t("experience.log")}</span>
+            <span>{getEpochLabel(allEpochs, selected, t("experience.epoch"))}</span>
           </div>
           <div className="p-5">
             <EpochLog epoch={selected} />

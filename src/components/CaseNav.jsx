@@ -1,9 +1,14 @@
 import { Link } from "react-router";
-import { site } from "../data/site";
+import { useContent } from "../i18n/useContent";
+import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
+import { useTranslation } from "react-i18next";
 
 // Navegación de la página de caso de estudio: logo, migas y volver.
 export default function CaseNav({ projectName }) {
+  const { t } = useTranslation();
+  const { site } = useContent();
+  
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-page/80 backdrop-blur">
       <div className="wrapper flex h-16 items-center justify-between gap-4 lg:h-18">
@@ -11,15 +16,16 @@ export default function CaseNav({ projectName }) {
           {site.handle}
         </Link>
 
-        {/* Migas: solo desde sm; en móvil el nombre ya está en el título */}
-        <nav aria-label="Migas de pan" className="hidden min-w-0 sm:block">
+        {/* Migas: solo desde lg; debajo el nombre ya está en el título y
+            el espacio de la barra lo ocupan los controles */}
+        <nav aria-label={t("caseStudy.breadcrumbs")} className="hidden min-w-0 lg:block">
           <ol className="flex items-center gap-2 font-mono text-meta text-content-muted">
             <li>
               <Link
                 to={{ pathname: "/", hash: "#Proyectos" }}
                 className="inline-flex min-h-11 items-center text-content-soft hover:text-accent"
               >
-                proyectos
+                {t("caseStudy.projects")}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -30,12 +36,13 @@ export default function CaseNav({ projectName }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
           <Link
             to={{ pathname: "/", hash: "#Proyectos" }}
-            className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-small text-content transition-colors duration-150 ease-out hover:bg-raised"
+            className="hidden min-h-11 items-center rounded-full border border-line-strong px-4 text-small text-content transition-colors duration-150 ease-out hover:bg-raised sm:inline-flex"
           >
-            Volver a proyectos
+            {t("caseStudy.back")}
           </Link>
         </div>
       </div>

@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-scroll";
-import { contact, scrollOffset } from "../data/site";
-
-// Texto del estado que se ve en la barra del panel
-const STATUS_TEXT = {
-  idle: "listo",
-  sending: "enviando…",
-  sent: "entregado",
-  error: "error",
-};
+import { useContent } from "../i18n/useContent";
+import { useScrollProps } from "../hooks/useScrollProps";
+import { useTranslation } from "react-i18next";
 
 const FIELD =
   "min-h-12 w-full rounded-field border border-line-strong bg-page px-3 py-3 text-body text-content placeholder:text-content-muted";
@@ -20,6 +14,9 @@ const BUTTON =
 // Se envía por fetch a Netlify Forms; el formulario estático que Netlify
 // necesita para detectarlo está en index.html.
 export default function ContactForm() {
+  const { t } = useTranslation();
+  const { contact } = useContent();
+  const scrollProps = useScrollProps();
   const [status, setStatus] = useState("idle");
   const [sentMessage, setSentMessage] = useState("");
   const nameRef = useRef(null);
@@ -63,8 +60,8 @@ export default function ContactForm() {
     <div className="overflow-hidden rounded-panel border border-line bg-surface">
       {/* Barra del panel */}
       <div className="flex justify-between border-b border-line px-5 py-3 font-mono text-meta text-content-muted">
-        <span>nuevo mensaje</span>
-        <span aria-hidden="true">{STATUS_TEXT[status]}</span>
+        <span>{t("contact.newMessage")}</span>
+        <span aria-hidden="true">{t(`contact.status.${status}`)}</span>
       </div>
 
       {status === "sent" ? (
@@ -85,19 +82,17 @@ export default function ContactForm() {
             <Link
               to="Proyectos"
               href="#Proyectos"
-              smooth
-              duration={600}
-              offset={scrollOffset}
+              {...scrollProps}
               className={`${BUTTON} cursor-pointer bg-linear-to-r from-gradient-start to-gradient-end text-on-gradient`}
             >
-              Ver proyectos
+              {t("contact.viewProjects")}
             </Link>
             <button
               type="button"
               onClick={() => setStatus("idle")}
               className={`${BUTTON} cursor-pointer border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised`}
             >
-              Escribir otro mensaje
+              {t("contact.another")}
             </button>
           </div>
         </div>
@@ -114,41 +109,41 @@ export default function ContactForm() {
           {/* Trampa antispam: invisible para personas, los bots la rellenan */}
           <p hidden>
             <label>
-              No rellenar:
+              {t("contact.honeypot")}
               <input name="bot-field" tabIndex={-1} autoComplete="off" />
             </label>
           </p>
 
           <label className="flex flex-col gap-1.5 text-small text-content-soft">
-            Tu nombre
+            {t("contact.name")}
             <input
               ref={nameRef}
               type="text"
               name="name"
               required
               autoComplete="name"
-              placeholder="Cómo te llamas"
+              placeholder={t("contact.namePlaceholder")}
               className={FIELD}
             />
           </label>
           <label className="flex flex-col gap-1.5 text-small text-content-soft">
-            Tu correo
+            {t("contact.email")}
             <input
               type="email"
               name="email"
               required
               autoComplete="email"
-              placeholder="nombre@empresa.com"
+              placeholder={t("contact.emailPlaceholder")}
               className={FIELD}
             />
           </label>
           <label className="flex flex-col gap-1.5 text-small text-content-soft">
-            Mensaje
+            {t("contact.message")}
             <textarea
               name="message"
               required
               rows={4}
-              placeholder="Cuéntame sobre el rol o el proyecto"
+              placeholder={t("contact.messagePlaceholder")}
               className={`${FIELD} resize-y`}
             />
           </label>
@@ -168,7 +163,7 @@ export default function ContactForm() {
                 : "cursor-pointer bg-linear-to-r from-gradient-start to-gradient-end text-on-gradient"
             }`}
           >
-            {sending ? "Enviando…" : "Enviar mensaje"}
+            {sending ? t("contact.sending") : t("contact.send")}
           </button>
         </form>
       )}

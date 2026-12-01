@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "title": "Ricardo González | Software Developer",
+    "description": "Portfolio of Ricardo González, Computer Engineer and software developer. Projects with Python, Django, React and databases."
+  },
+  "header": {
+    "nav": "Main",
+    "navMobile": "Main (mobile)",
+    "downloadCv": "Download CV",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
+    "language": "Language"
+  },
+  "hero": {
+    "model": "model",
+    "context": "context",
+    "suggested": "Suggested questions",
+    "viewProjects": "View projects",
+    "downloadCv": "Download CV"
+  },
+  "projects": {
+    "title": "Projects",
+    "query": "show projects --order=impact",
+    "resultCount_one": "{{count}} result",
+    "resultCount_other": "{{count}} results",
+    "allRepos": "All my repositories on GitHub",
+    "newTab": "(opens in a new tab)",
+    "showing": "Showing {{name}}. {{status}}.",
+    "output": "output",
+    "screenshotAlt": "Screenshot of {{name}}",
+    "screenshotPlaceholder": "[Screenshot of {{name}}]",
+    "technologies": "Technologies",
+    "viewDemo": "View demo",
+    "viewCode": "View code",
+    "readCase": "Read case study"
+  },
+  "skills": {
+    "filterAll": "All",
+    "allHint": "All {{total}} technologies",
+    "filterLabel": "Filter by level",
+    "mapLabel": "Technologies by area and level",
+    "tierLabel": "Technologies: {{level}}",
+    "all": "all",
+    "showing": "Showing {{total}} technologies: {{what}}."
+  },
+  "experience": {
+    "epoch": "Epoch",
+    "log": "training.log",
+    "training": "training",
+    "technologies": "Technologies",
+    "showing": "Showing {{label}}: {{role}}, {{org}}."
+  },
+  "contact": {
+    "newMessage": "new message",
+    "status": {
+      "idle": "ready",
+      "sending": "sending…",
+      "sent": "delivered",
+      "error": "error"
+    },
+    "honeypot": "Do not fill in:",
+    "name": "Your name",
+    "namePlaceholder": "What's your name",
+    "email": "Your email",
+    "emailPlaceholder": "name@company.com",
+    "message": "Message",
+    "messagePlaceholder": "Tell me about the role or the project",
+    "sending": "Sending…",
+    "send": "Send message",
+    "viewProjects": "View projects",
+    "another": "Write another message"
+  },
+  "footer": {
+    "built": "Made with React and Tailwind. Deployed on Netlify.",
+    "backToTop": "Back to top"
+  },
+  "caseStudy": {
+    "breadcrumbs": "Breadcrumbs",
+    "projects": "projects",
+    "back": "Back to projects",
+    "role": "role",
+    "duration": "duration",
+    "stack": "stack",
+    "heroAlt": "Main screen of {{name}}",
+    "heroPlaceholder": "[Main screenshot: the most representative screen]",
+    "problem": "The problem",
+    "architecture": "Architecture",
+    "architectureIntro": "Tap each component to see why it is there.",
+    "inspect": "inspect",
+    "discarded": "discarded alternative",
+    "decisions": "Technical decisions",
+    "cost": "cost",
+    "results": "Result",
+    "resultsIntro": "Only real, verifiable figures. Where there is no figure, a concrete sentence.",
+    "learned": "What I learned",
+    "different": "What I would do differently",
+    "next": "Next version",
+    "training": "training",
+    "progress": "Next version in progress: {{done}} of {{total}}",
+    "moreProjects": "More projects",
+    "nextOutput": "next",
+    "pageTitle": "{{name}}: case study | Ricardo González",
+    "notFoundCrumb": "not found",
+    "notFoundTab": "Case not found | Ricardo González",
+    "notFoundTitle": "This case study does not exist",
+    "notFoundText": "The address does not match any project. Go back to the list and pick one.",
+    "viewProjects": "View projects"
+  }
+}

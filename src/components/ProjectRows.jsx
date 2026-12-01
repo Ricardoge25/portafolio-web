@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { getOutputLabel } from "../utils/projects";
+import { useTranslation } from "react-i18next";
 import {
   BrowserFrame,
   ProjectActions,
@@ -16,6 +17,7 @@ import {
 // contenido sigue en el DOM, así que `inert` lo saca del teclado y de los
 // lectores de pantalla.
 export default function ProjectRows({ projects, types, initialSlug }) {
+  const { t } = useTranslation();
   const [openSlug, setOpenSlug] = useState(initialSlug);
 
   return (
@@ -38,7 +40,7 @@ export default function ProjectRows({ projects, types, initialSlug }) {
               >
                 <span className="flex flex-col gap-1">
                   <span className="flex gap-3 font-mono text-meta text-content-muted">
-                    <span>{getOutputLabel(index)}</span>
+                    <span>{getOutputLabel(index, t("projects.output"))}</span>
                     <span>{types[project.type].label}</span>
                   </span>
                   <span className="text-block font-semibold text-content">

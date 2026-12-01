@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { FiArrowRight } from "react-icons/fi";
 import { getDisplayUrl, getProjectStatus } from "../utils/projects";
+import { useTranslation } from "react-i18next";
 
 // Piezas que comparten el panel de detalle (escritorio) y las filas
 // expandibles (móvil y tablet).
@@ -11,6 +12,8 @@ const DOTS =
 
 // Marco de navegador con la captura del proyecto
 export function BrowserFrame({ project }) {
+  const { t } = useTranslation();
+
   return (
     <div className="overflow-hidden rounded-field border border-line bg-page">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
@@ -29,7 +32,7 @@ export function BrowserFrame({ project }) {
       {project.image ? (
         <img
           src={project.image}
-          alt={`Captura de ${project.name}`}
+          alt={t("projects.screenshotAlt", { name: project.name })}
           width="1600"
           height="1000"
           loading="lazy"
@@ -39,7 +42,9 @@ export function BrowserFrame({ project }) {
         <div
           className={`flex aspect-16/10 flex-col items-center justify-center gap-2 p-4 text-center font-mono text-meta text-content-muted ${DOTS}`}
         >
-          <span className="text-content-soft">[Captura de {project.name}]</span>
+          <span className="text-content-soft">
+            {t("projects.screenshotPlaceholder", { name: project.name })}
+          </span>
           <span>1600 × 1000, .webp</span>
         </div>
       )}
@@ -52,10 +57,12 @@ const BUTTON =
 
 // Enlace externo: abre otra pestaña y lo avisa a los lectores de pantalla
 function ExternalLink({ href, className, children }) {
+  const { t } = useTranslation();
+
   return (
     <a href={href} target="_blank" rel="noreferrer" className={className}>
       {children}
-      <span className="sr-only"> (se abre en una pestaña nueva)</span>
+      <span className="sr-only"> {t("projects.newTab")}</span>
     </a>
   );
 }
@@ -78,8 +85,10 @@ export function ProjectStatus({ project, types }) {
 }
 
 export function StackChips({ stack }) {
+  const { t } = useTranslation();
+
   return (
-    <ul aria-label="Tecnologías" className="flex flex-wrap gap-2">
+    <ul aria-label={t("projects.technologies")} className="flex flex-wrap gap-2">
       {stack.map((tech) => (
         <li
           key={tech}
@@ -94,6 +103,8 @@ export function StackChips({ stack }) {
 
 // "Ver demo" solo existe si el proyecto tiene demo
 export function ProjectActions({ project }) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-wrap gap-3">
       {project.demoUrl && (
@@ -101,21 +112,21 @@ export function ProjectActions({ project }) {
           href={project.demoUrl}
           className={`${BUTTON} bg-linear-to-r from-gradient-start to-gradient-end font-semibold text-on-gradient`}
         >
-          Ver demo
+          {t("projects.viewDemo")}
         </ExternalLink>
       )}
       <ExternalLink
         href={project.repoUrl}
         className={`${BUTTON} border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised`}
       >
-        Ver código
+        {t("projects.viewCode")}
       </ExternalLink>
       {project.hasCaseStudy && (
         <Link
           to={`/proyectos/${project.slug}`}
           className={`${BUTTON} gap-1 font-medium text-accent hover:underline`}
         >
-          Leer caso de estudio
+          {t("projects.readCase")}
           <FiArrowRight aria-hidden="true" />
         </Link>
       )}

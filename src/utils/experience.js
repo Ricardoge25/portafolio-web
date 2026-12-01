@@ -18,8 +18,11 @@ export function getCurrentEpoch(epochs) {
 
 // "Época 3": el número sale de la posición en la lista completa, así no
 // cambia cuando solo se muestran las más recientes.
-export function getEpochLabel(epochs, epoch) {
-  return `Época ${epochs.indexOf(epoch) + 1}`;
+// `word` es la palabra del idioma activo ("Época", "Epoch").
+// Ojo: `indexOf` compara por referencia; hay que pasar la lista y la época
+// del mismo idioma.
+export function getEpochLabel(epochs, epoch, word = "Época") {
+  return `${word} ${epochs.indexOf(epoch) + 1}`;
 }
 
 // Barra de "entrenando": `step` bloques llenos de `width`. Ej. [▓▓░░░]

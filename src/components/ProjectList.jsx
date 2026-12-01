@@ -1,4 +1,5 @@
 import { getOutputLabel } from "../utils/projects";
+import { useTranslation } from "react-i18next";
 
 // Lista de proyectos seleccionables. No guarda estado: recibe cuál está
 // seleccionado y avisa a su padre cuando el usuario elige otro.
@@ -9,6 +10,8 @@ export default function ProjectList({
   onSelect,
   detailId,
 }) {
+  const { t } = useTranslation();
+
   return (
     <ul className="flex flex-col gap-2">
       {projects.map((project, index) => {
@@ -28,7 +31,7 @@ export default function ProjectList({
               }`}
             >
               <span className="flex justify-between gap-4 font-mono text-meta text-content-muted">
-                <span>{getOutputLabel(index)}</span>
+                <span>{getOutputLabel(index, t("projects.output"))}</span>
                 <span>{types[project.type].label}</span>
               </span>
               <span className="text-block font-semibold text-content">

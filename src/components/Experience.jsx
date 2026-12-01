@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { epochs, experienceIntro, logMarks } from "../data/experience";
+import { epochs as spanishEpochs, logMarks as spanishLogMarks } from "../data/experience";
+import { useContent } from "../i18n/useContent";
+import { useTranslation } from "react-i18next";
 import {
   findEpochErrors,
   getCurrentEpoch,
@@ -11,23 +13,27 @@ import EpochAccordion from "./EpochAccordion";
 import EpochTimeline from "./EpochTimeline";
 
 // Aviso solo en desarrollo: si hay un dato mal escrito, aparece en la consola.
+// Se revisa el español, que es la fuente.
 if (import.meta.env.DEV) {
-  const errors = findEpochErrors(epochs, logMarks);
+  const errors = findEpochErrors(spanishEpochs, spanishLogMarks);
   if (errors.length > 0) {
     console.error(`Revisa src/data/experience.js:\n- ${errors.join("\n- ")}`);
   }
 }
 
-// Fuera del componente: los datos no cambian mientras la página está abierta
-const visibleEpochs = getVisibleEpochs(epochs);
-const currentEpoch = getCurrentEpoch(visibleEpochs);
+// El id de la época actual no depende del idioma: sirve de selección inicial
+const initialId = getCurrentEpoch(getVisibleEpochs(spanishEpochs)).id;
 const PANEL_ID = "epoca-detalle";
 
 export default function Experience() {
+  // Datos y textos en el idioma activo
+  const { t } = useTranslation();
+  const { epochs, experienceIntro } = useContent();
+  const visibleEpochs = getVisibleEpochs(epochs);
   // Escritorio (lg, 64rem): línea de tiempo. Debajo: acordeón vertical.
   // Se monta solo una de las dos vistas.
   const isDesktop = useMediaQuery("(min-width: 64rem)");
-  const [selectedId, setSelectedId] = useState(currentEpoch.id);
+  const [selectedId, setSelectedId] = useState(initialId);
   // false hasta que el usuario elige: así ni el fundido ni el anuncio
   // ocurren al cargar la página
   const [hasSelected, setHasSelected] = useState(false);
@@ -76,14 +82,18 @@ export default function Experience() {
                 decimos. Vacío hasta la primera selección. */}
             <p className="sr-only" aria-live="polite">
               {hasSelected &&
-                `Mostrando ${getEpochLabel(epochs, selected)}: ${selected.role}, ${selected.org}.`}
+                t("experience.showing", {
+                  label: getEpochLabel(epochs, selected, t("experience.epoch")),
+                  role: selected.role,
+                  org: selected.org,
+                })}
             </p>
           </>
         ) : (
           <EpochAccordion
             epochs={visibleEpochs}
             allEpochs={epochs}
-            initialId={currentEpoch.id}
+            initialId={initialId}
           />
         )}
       </div>
