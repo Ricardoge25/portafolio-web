@@ -138,7 +138,8 @@ export default function CaseStudyPage() {
             </div>
           </header>
 
-          <CaseHeroFrame project={project} image={study.image} />
+          {/* Captura propia del caso; si no hay, la del proyecto */}
+          <CaseHeroFrame project={project} image={study.image ?? project.image} />
         </div>
 
         <CaseProblem problem={study.problem} />
