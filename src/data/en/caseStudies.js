@@ -3,7 +3,7 @@
 // POSICIÓN: mantén el mismo orden y cantidad que en español.
 
 export const caseStudiesEn = {
-  "proyecto-produccion": {
+  "habit-tracker": {
     role: "[Design, backend and deployment]",
     duration: "[N months, in use since year]",
     problem: {

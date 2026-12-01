@@ -9,7 +9,7 @@ export const projectTypesEn = {
 };
 
 export const projectsEn = {
-  "proyecto-produccion": {
+  "habit-tracker": {
     name: "[Production project]",
     status: "In production, I use it daily",
     summary: "[One line: what it solves]",

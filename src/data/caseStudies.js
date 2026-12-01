@@ -23,7 +23,7 @@
 
 // DATOS DE EJEMPLO: los corchetes marcan lo que falta reemplazar.
 export const caseStudies = {
-  "proyecto-produccion": {
+  "habit-tracker": {
     role: "[Diseño, backend y despliegue]",
     duration: "[N meses, en uso desde año]",
     image: null,
