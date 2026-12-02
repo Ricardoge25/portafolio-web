@@ -7,7 +7,7 @@
 export const experienceIntroEn = {
   title: "Experience",
   text: "My training log: every epoch added something to the model.",
-  summary: "[2 years working, 3 building]",
+  summary: "2 years working, 3 building",
   learnTitle: "What this epoch left me",
 };
 

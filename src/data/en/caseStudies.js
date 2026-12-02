@@ -6,7 +6,7 @@
 export const caseStudiesEn = {
   "habit-tracker": {
     role: "Solo project: product, backend, frontend, CI and deployment",
-    duration: "14 months of development, in use since [09/2026]",
+    duration: "14 months of development, in use since 09/2026",
     problem: {
       text: "I wanted to keep up habits that aren't daily, like training three times a week, and the apps I tried only measured daily streaks: one missed day wiped out weeks of progress. I built my own tool that understands weekly and monthly goals, tolerates an isolated miss and rewards consistency with XP and levels.",
       constraints:
@@ -67,7 +67,7 @@ export const caseStudiesEn = {
         value: "v0.3.1",
         label: "version in production, published through releases in both repos",
       },
-      { value: "Daily", label: "I use it myself since [09/2026]" },
+      { value: "Daily", label: "I use it myself since 09/2026" },
     ],
     shots: [
       {

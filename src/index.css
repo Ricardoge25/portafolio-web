@@ -3,10 +3,6 @@
 @source not "../docs";
 @source not "../CLAUDE.md";
 
-/* Variante `dark:` TEMPORAL: los componentes viejos todavía la usan.
-   Se elimina en el último commit de la fase, junto con la paleta vieja. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ==========================================================================
   1. VALORES POR MODO
   :root = modo oscuro (base). .light lo sobrescribe y debe ir DESPUÉS,
@@ -189,31 +185,3 @@
     }
   }
 }
-
-/* ==========================================================================
-  LEGACY: paleta y fuentes viejas. Se eliminan en el último commit de la fase,
-  cuando ningún componente las use.
-   ========================================================================== */
-@theme {
-  --color-shadow-1: #F2F2F2;
-  --color-shadow-2: #D9D9D9;
-  --color-shadow-3: #BFBFBF;
-  --color-shadow-4: #A6A6A6;
-  --color-shadow-5: #8C8C8C;
-  --color-shadow-6: #737373;
-  --color-shadow-7: #595959;
-  --color-shadow-8: #404040;
-  --color-shadow-9: #0D0D0D;
-  --color-shadow-10: #000000;
-
-  --color-primary: #FF4D00;
-  --color-secondary: #38193F;
-  --color-dark-blue: #2C308C;
-  --color-violet: #38193F;
-  --color-naraja: #E26003;
-  --color-rojo: #CE0303;
-
-  --font-primary: 'Karma', sans-serif;
-  --font-secondary: 'Lato', system-ui, sans-serif;
-}
-

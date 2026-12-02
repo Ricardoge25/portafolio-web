@@ -19,7 +19,7 @@
 export const experienceIntro = {
   title: "Experiencia",
   text: "Mi registro de entrenamiento: cada época sumó algo al modelo.",
-  summary: "[2 años laborales, 3 construyendo]",
+  summary: "2 años laborales, 3 construyendo",
   learnTitle: "Lo que me dejó esta época",
 };
 
@@ -54,7 +54,7 @@ export const epochs = [
   },
   {
     id: "comware",
-    when: "[06/2024] - [09/2025]",
+    when: "06/2024 – 09/2025",
     role: "Técnico de soporte de nivel 1",
     org: "Comware S.A.",
     learn: "Aprendí cómo se vive un incidente del lado del cliente: diagnosticar con método, comunicar con claridad y resolver con presión de tiempo. Con IntraNote recorrí por primera vez el ciclo de vida completo de un sistema, de la planeación y el desarrollo hasta llevarlo a producción, resolviendo un problema que conocía de primera mano.",
@@ -69,7 +69,7 @@ export const epochs = [
   },
   {
     id: "projectcero",
-    when: "[10/2025] – [10/2026]",
+    when: "10/2025 – 10/2026",
     role: "Desarrollador Python - Odoo",
     org: "ProjectCero, agencia de desarrollo e implementación",
     learn: "Ser el único desarrollador me obligó a responder por todo: entender lo que pedía el cliente, proponer la solución, construirla y sostenerla. Las migraciones entre versiones de Odoo me enseñaron a planear con cuidado los cambios sobre datos reales, y la integración con Salesforce, a diseñar cómo se comunican dos sistemas que no fueron hechos para entenderse.",

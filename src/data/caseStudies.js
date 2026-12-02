@@ -25,7 +25,7 @@
 export const caseStudies = {
   "habit-tracker": {
     role: "Proyecto individual: producto, backend, frontend, CI y despliegue",
-    duration: "14 meses de desarrollo, en uso desde [09/2026]",
+    duration: "14 meses de desarrollo, en uso desde 09/2026",
     image: "/projects/habit-tracker-home.webp",
     problem: {
       text: "Quería sostener hábitos que no son diarios, como entrenar tres veces por semana, y las apps que probé solo medían rachas diarias: un día fallado borraba semanas de progreso. Construí una herramienta propia que entiende metas semanales y mensuales, tolera un fallo aislado y premia la constancia con XP y niveles.",
@@ -85,7 +85,7 @@ export const caseStudies = {
     results: [
       { value: "233", label: "pruebas automatizadas (170 en el backend y 63 en el frontend), ejecutadas en CI" },
       { value: "v0.3.1", label: "versión en producción, publicada por releases en los dos repos" },
-      { value: "A diario", label: "la uso yo mismo desde [⚠️ mes y año]" },
+      { value: "A diario", label: "la uso yo mismo desde 09/2026" },
     ],
     shots: [
       {
