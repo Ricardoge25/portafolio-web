@@ -29,6 +29,12 @@ export const projectsEn = {
     description:
       "An internal web app, built as a degree project for Comware S.A., that brings the clients' service incidents (service, contact and IP) and the team's operational notes into a single platform, with access only for authenticated users. I organized it into Django apps split by domain, using class-based views, and prepared it for production with Gunicorn and WhiteNoise.",
   },
+  "de-sol-a-luna": {
+    status: "Published for a client, in production",
+    summary: "Promotional site for a short film competing at a festival.",
+    description:
+      "A website for a client who wanted to promote their short film while it was competing at a film festival: it brings together information about the work, its team and the production process. I built and deployed it in less than a week, and it is still online with very few changes requested by the client. The deadline taught me to gather feedback right away and to fix bugs under pressure.",
+  },
   "finance-tracker": {
     status: "Personal project, in development",
     summary: "Accounts, expenses and transfers with full traceability.",

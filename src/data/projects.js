@@ -77,6 +77,21 @@ export const projects = [
     hasCaseStudy: false,
   },
   {
+    slug: "de-sol-a-luna",
+    name: "De Sol a Luna",
+    type: "produccion",
+    status: "Publicado para un cliente, en producción",
+    summary: "Sitio de promoción de un cortometraje en competencia en un festival.",
+    description:
+      "Sitio web para un cliente que quería promocionar su cortometraje durante su participación en un festival de cine: reúne la información de la obra, su equipo y el proceso de producción. Lo construí y desplegué en menos de una semana, y sigue en línea con muy pocos cambios pedidos por el cliente. El plazo me enseñó a recoger feedback de inmediato y a corregir errores bajo presión.",
+    stack: ["React", "Tailwind CSS", "Netlify"],
+    image: "/projects/de-sol-a-luna-web.webp",
+    demoUrl: null,
+    repoUrl: null,
+    featured: false,
+    hasCaseStudy: false,
+  },
+  {
     slug: "finance-tracker",
     name: "Finance Tracker",
     type: "personal",
