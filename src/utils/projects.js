@@ -46,10 +46,6 @@ export function findProjectErrors(projects, types) {
   projects.forEach((project, index) => {
     const id = project.slug || `posición ${index + 1}`;
 
-    if (!project.demoUrl && !project.repoUrl) {
-      errors.push(`${id}: necesita "demoUrl" o "repoUrl"`);
-    }
-
     required.forEach((field) => {
       if (!project[field]) errors.push(`${id}: falta "${field}"`);
     });
