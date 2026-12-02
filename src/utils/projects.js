@@ -31,7 +31,9 @@ export function getProjectStatus(project, types) {
 // Texto para la barra del "navegador": la demo o, si no hay, el repositorio,
 // sin "https://" ni "/" final.
 export function getDisplayUrl(project) {
-  const url = project.demoUrl ?? project.repoUrl;
+  const url = project.demoUrl || project.repoUrl;
+  // Un proyecto sin demo ni repositorio no tiene URL que mostrar
+  if (!url) return "";
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
@@ -39,10 +41,14 @@ export function getDisplayUrl(project) {
 export function findProjectErrors(projects, types) {
   const errors = [];
   const slugs = new Set();
-  const required = ["slug", "name", "type", "summary", "description", "repoUrl"];
+  const required = ["slug", "name", "type", "summary", "description"];
 
   projects.forEach((project, index) => {
     const id = project.slug || `posición ${index + 1}`;
+
+    if (!project.demoUrl && !project.repoUrl) {
+      errors.push(`${id}: necesita "demoUrl" o "repoUrl"`);
+    }
 
     required.forEach((field) => {
       if (!project[field]) errors.push(`${id}: falta "${field}"`);

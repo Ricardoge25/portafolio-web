@@ -56,7 +56,7 @@ export function CaseHeroFrame({ project, image }) {
           />
         ))}
         <span className="ml-3 truncate font-mono text-meta text-content-muted">
-          {getDisplayUrl(project)}
+          {getDisplayUrl(project) || project.name}
         </span>
       </div>
       {image ? (

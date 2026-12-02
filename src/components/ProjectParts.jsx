@@ -25,7 +25,8 @@ export function BrowserFrame({ project }) {
           />
         ))}
         <span className="ml-2 truncate font-mono text-meta text-content-muted">
-          {getDisplayUrl(project)}
+          {/* Sin URL (ni demo ni repositorio) la barra muestra el nombre */}
+          {getDisplayUrl(project) || project.name}
         </span>
       </div>
 
@@ -115,12 +116,15 @@ export function ProjectActions({ project }) {
           {t("projects.viewDemo")}
         </ExternalLink>
       )}
-      <ExternalLink
-        href={project.repoUrl}
-        className={`${BUTTON} border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised`}
-      >
-        {t("projects.viewCode")}
-      </ExternalLink>
+      {/* "Ver código" solo existe si el proyecto tiene repositorio */}
+      {project.repoUrl && (
+        <ExternalLink
+          href={project.repoUrl}
+          className={`${BUTTON} border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised`}
+        >
+          {t("projects.viewCode")}
+        </ExternalLink>
+      )}
       {project.hasCaseStudy && (
         <Link
           to={`/proyectos/${project.slug}`}
