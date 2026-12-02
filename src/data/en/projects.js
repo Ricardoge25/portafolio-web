@@ -31,9 +31,9 @@ export const projectsEn = {
   },
   "de-sol-a-luna": {
     status: "Published for a client, in production",
-    summary: "Promotional site for a short film competing at a festival.",
+    summary: "Promotional site for a short film at Smartfilms 2025.",
     description:
-      "A website for a client who wanted to promote their short film while it was competing at a film festival: it brings together information about the work, its team and the production process. I built and deployed it in less than a week, and it is still online with very few changes requested by the client. The deadline taught me to gather feedback right away and to fix bugs under pressure.",
+      "A website for a client who wanted to promote their short film while it was competing at the Smartfilms 2025 festival: it brings together information about the work, its team and the production process. I built and deployed it in less than a week, and it is still online with very few changes requested by the client. The deadline taught me to gather feedback right away and to fix bugs under pressure.",
   },
   "finance-tracker": {
     status: "Personal project, in development",
