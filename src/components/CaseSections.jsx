@@ -236,15 +236,17 @@ export function CaseFooterNav({ next, nextIndex }) {
   return (
     <nav
       aria-label={t("caseStudy.moreProjects")}
-      className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8"
+      // Dos columnas siempre: un nombre largo hace varias líneas dentro de la
+      // suya en vez de caer debajo de "Volver a proyectos"
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-line pt-8 sm:gap-6"
     >
       <Link
         to={{ pathname: "/", hash: "#Proyectos" }}
-        className="inline-flex min-h-11 items-center text-body text-content-soft hover:text-accent"
+        className="inline-flex min-h-11 items-center text-small text-content-soft hover:text-accent sm:text-body"
       >
         {t("caseStudy.back")}
       </Link>
-      <Link to={to} className="group flex flex-col items-end gap-0.5">
+      <Link to={to} className="group flex min-w-0 flex-col items-end gap-0.5 text-right">
         <span className="font-mono text-meta text-content-muted">
           {t("caseStudy.nextOutput")} {getOutputLabel(nextIndex, t("projects.output"))}
         </span>

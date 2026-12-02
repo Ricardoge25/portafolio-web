@@ -103,7 +103,8 @@ export function StackChips({ stack }) {
 }
 
 // "Ver demo" solo existe si el proyecto tiene demo
-export function ProjectActions({ project }) {
+// `caseLink={false}` en la propia página del caso: ahí el enlace no tiene sentido
+export function ProjectActions({ project, caseLink = true }) {
   const { t } = useTranslation();
 
   return (
@@ -125,7 +126,7 @@ export function ProjectActions({ project }) {
           {t("projects.viewCode")}
         </ExternalLink>
       )}
-      {project.hasCaseStudy && (
+      {caseLink && project.hasCaseStudy && (
         <Link
           to={`/proyectos/${project.slug}`}
           className={`${BUTTON} gap-1 font-medium text-accent hover:underline`}

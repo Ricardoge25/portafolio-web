@@ -85,9 +85,11 @@ export default function CaseStudyPage() {
     };
   }, [project, study, t, i18n]);
 
-  // Al llegar desde otra ruta, el foco va al título: el lector de pantalla
-  // anuncia la página nueva y el teclado empieza arriba
+  // Al llegar desde otra ruta, la página empieza arriba del todo (React Router
+  // conserva el scroll anterior) y el foco va al título: el lector de pantalla
+  // anuncia la página nueva y el teclado empieza ahí
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     headingRef.current?.focus({ preventScroll: true });
   }, [slug]);
 
@@ -103,7 +105,9 @@ export default function CaseStudyPage() {
       <main className="wrapper flex flex-col gap-16 py-10 lg:gap-24 lg:py-16">
         {/* CABECERA */}
         <div className="flex flex-col gap-10 lg:gap-14">
-          <header className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+          {/* items-start: el estado y el título arrancan a la misma altura que
+              los metadatos de la derecha */}
+          <header className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
             <div className="flex flex-col gap-5">
               <p className="flex items-center gap-2 text-small text-content-soft">
                 <span
@@ -134,7 +138,7 @@ export default function CaseStudyPage() {
                   <Meta label={t("caseStudy.stack")}>{project.stack.join(", ")}</Meta>
                 </div>
               </dl>
-              <ProjectActions project={project} />
+              <ProjectActions project={project} caseLink={false} />
             </div>
           </header>
 
