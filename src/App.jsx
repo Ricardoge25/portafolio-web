@@ -1,23 +1,15 @@
-import './App.css'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { Route, Routes } from 'react-router'
+import Home from './components/Home'
+import CaseStudyPage from './components/CaseStudyPage'
 
 function App() {
   return (
-    <>
-      <Header />
-      <main className="pt-6">
-        <Hero />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/proyectos/:slug" element={<CaseStudyPage />} />
+      {/* Cualquier otra ruta: el caso de estudio muestra el aviso de "no existe" */}
+      <Route path="*" element={<CaseStudyPage />} />
+    </Routes>
   )
 }
 

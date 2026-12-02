@@ -1,130 +1,65 @@
-import { motion } from "framer-motion";
+import { useContent } from "../i18n/useContent";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import AsciiSphere from "./AsciiSphere";
+import ContactForm from "./ContactForm";
+
+const PILL =
+  "inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-small text-content transition-colors duration-150 ease-out hover:bg-raised";
 
 export default function Contact() {
-  const containerVariants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
+  const { contact } = useContent();
+  // La esfera pequeña es parte del diseño de escritorio; en móvil no cabe
+  const isDesktop = useMediaQuery("(min-width: 64rem)");
 
   return (
-    <motion.section
+    // -mt-8 pt-8: al navegar a la sección, el título no queda pegado a la barra
+    <section
       id="Contacto"
-      className="pt-20 pb-32 px-4"
-      initial={{ opacity: 1, y: 0 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      aria-labelledby="contacto-titulo"
+      className="-mt-8 pt-8 pb-16"
     >
-      <div className="max-w-3xl mx-auto">
-        {/* TÍTULO */}
-        <div className="text-center mb-8">
-          <h2 className="text-4xl font-primary font-semibold text-shadow-10 dark:text-shadow-1 text-center mb-2">
-            CONTACTO
+      <div className="wrapper grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="flex flex-col items-start gap-6">
+          {isDesktop && (
+            <div aria-hidden="true" className="relative h-52 w-56">
+              <AsciiSphere size="small" className="top-0 -left-6" />
+            </div>
+          )}
+
+          <h2
+            id="contacto-titulo"
+            className="font-mono text-section font-extrabold tracking-tighter"
+          >
+            {contact.title}
           </h2>
-          <p className="text-xl text-center font-secondary text-primary">
-            ¿Tienes un proyecto en mente? <span>¡Hablemos!</span>
-          </p>
+          <p className="max-w-md text-body text-content-soft">{contact.text}</p>
+
+          <ul className="flex flex-col">
+            {contact.links.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center text-body text-content transition-colors duration-150 ease-out hover:text-accent"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="flex flex-wrap gap-3">
+            {contact.cvs.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} download className={PILL}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* FORMULARIO */}
-        <motion.form
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          action="/gracias.html"
-          className="bg-white dark:bg-shadow-9 py-10 px-15 rounded-2xl shadow-[0_0_50px_10px_rgba(77,0,99,99)] dark:shadow-[0_0_50px_10px_rgba(77,0,99,99)] space-y-6"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={containerVariants}
-        >
-          {/* CAMPO OCULTO NETLIFY */}
-          <input type="hidden" name="form-name" value="contact" />
-
-          {/* HONEYPOT ANTISPAM: invisible para personas, los bots lo rellenan */}
-          <p hidden>
-            <label>
-              No rellenar: <input name="bot-field" tabIndex={-1} autoComplete="off" />
-            </label>
-          </p>
-
-          {/* Nombre y Email */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div variants={itemVariants}>
-              <label className="block mb-1 font-secondary text-sm dark:text-shadow-2">
-                Nombre
-              </label>
-              <input
-                type="text"
-                name="name"
-                placeholder="Tu nombre"
-                className="w-full border-2 rounded px-3 py-2 text-sm border-shadow-3 dark:border-shadow-5 dark:text-shadow-4 font-secondary"
-                required
-              />
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <label className="block mb-1 font-secondary text-sm dark:text-shadow-2">
-                Email
-              </label>
-              <input
-                type="email"
-                name="email"
-                placeholder="tuemail@email.com"
-                className="w-full border-2 rounded px-3 py-2 text-sm border-shadow-3 font-secondary dark:text-shadow-4 dark:border-shadow-5"
-                required
-              />
-            </motion.div>
-          </div>
-
-          {/* Asunto */}
-          <motion.div variants={itemVariants}>
-            <label className="block mb-1 font-secondary text-sm dark:text-shadow-2">
-              Asunto
-            </label>
-            <input
-              type="text"
-              name="subject"
-              placeholder="Asunto del mensaje"
-              className="w-full border-2 rounded px-3 py-2 text-sm border-shadow-3 font-secondary dark:text-shadow-4 dark:border-shadow-5"
-              required
-            />
-          </motion.div>
-
-          {/* Mensaje */}
-          <motion.div variants={itemVariants}>
-            <label className="block mb-1 font-secondary text-sm dark:text-shadow-2">
-              Mensaje
-            </label>
-            <textarea
-              name="message"
-              placeholder="Escribe tu mensaje aquí..."
-              className="w-full border-2 rounded px-3 py-2 text-sm h-32 border-shadow-3 font-secondary dark:text-shadow-4 dark:border-shadow-5"
-              required
-            ></textarea>
-          </motion.div>
-
-          {/* Botón */}
-          <motion.div className="text-center" variants={itemVariants}>
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-dark-blue to-violet text-white px-6 py-2 rounded-lg text-base font-semibold hover:opacity-50 transition duration-300"
-            >
-              Enviar Mensaje
-            </button>
-          </motion.div>
-        </motion.form>
+        <ContactForm />
       </div>
-    </motion.section>
+    </section>
   );
 }

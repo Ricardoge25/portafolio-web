@@ -11,7 +11,11 @@ const POINTER_MEMORY_MS = 3000;
 // Hasta dónde puede llegar su mirada (1 = borde de la esfera)
 const MAX_GAZE = 1.1;
 
-const FONT_CLASS = { large: "text-[13px]", compact: "text-[16px]" };
+const FONT_CLASS = {
+  large: "text-[13px]",
+  compact: "text-[16px]",
+  small: "text-[9px]",
+};
 function LiveSphere({ size, speaking, className }) {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   // createSphere devuelve la función que dibuja un fotograma
@@ -137,7 +141,7 @@ function LiveSphere({ size, speaking, className }) {
 /**
  * Esfera ASCII "viva". Es una capa de fondo: quien la usa decide su posición
  * (clases de `className`) y su opacidad.
- *  - size: "large" | "compact" (cambiar de tamaño reinicia la esfera)
+ *  - size: "large" | "compact" | "small" (cambiar de tamaño reinicia la esfera)
  *  - speaking: true mientras el "modelo" escribe una respuesta
  *
  * Reacciona a: el cursor (un foco de luz lo sigue y el cuerpo se estira hacia

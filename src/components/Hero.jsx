@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-scroll";
-import { site, scrollOffset } from "../data/site";
-import { heroQuestions } from "../data/heroQuestions";
+import { useContent } from "../i18n/useContent";
 import StreamedAnswer from "./StreamedAnswer";
 import AsciiSphere from "./AsciiSphere";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useScrollProps } from "../hooks/useScrollProps";
+import { useTranslation } from "react-i18next";
 
 // Halo del color de la página: despeja los textos cuando la esfera pasa por detrás
 // (solo desde sm: en móvil la esfera va debajo, no detrás del texto)
@@ -16,6 +17,9 @@ const FADE_DOWN =
   "[-webkit-mask-image:linear-gradient(to_bottom,#000_65%,transparent)] [mask-image:linear-gradient(to_bottom,#000_45%,transparent)]";
 
 export default function Hero() {
+  const scrollProps = useScrollProps();
+  const { t } = useTranslation();
+  const { site, heroQuestions } = useContent();
   const [activeId, setActiveId] = useState(heroQuestions[0].id);
   // true mientras el "modelo" escribe; la esfera reacciona a esto
   const [speaking, setSpeaking] = useState(false);
@@ -49,8 +53,12 @@ export default function Hero() {
           {/* CHAT CON EL "MODELO": desde sm es vidrio esmerilado y deja ver la esfera */}
           <div className="overflow-hidden rounded-panel border border-line bg-surface sm:bg-surface/75 sm:backdrop-blur-sm">
             <div className="flex justify-between gap-4 border-b border-line px-4 py-3 font-mono text-meta text-content-muted">
-              <span>modelo: {site.modelLabel}</span>
-              <span>contexto: {site.contextLabel}</span>
+              <span>
+                {t("hero.model")}: {site.modelLabel}
+              </span>
+              <span>
+                {t("hero.context")}: {site.contextLabel}
+              </span>
             </div>
 
             <div className="flex min-h-40 flex-col gap-4 p-4 sm:p-6">
@@ -66,7 +74,7 @@ export default function Hero() {
 
             <div
               role="group"
-              aria-label="Preguntas sugeridas"
+              aria-label={t("hero.suggested")}
               className="flex gap-2 overflow-x-auto border-t border-line p-4 sm:flex-wrap sm:overflow-visible sm:p-6"
             >
               {heroQuestions.map((item) => {
@@ -96,18 +104,17 @@ export default function Hero() {
           <Link
             to="Proyectos"
             href="#Proyectos"
-            smooth
-            duration={600}
-            offset={scrollOffset}
+            {...scrollProps}
             className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-4 text-small font-semibold text-on-gradient"
           >
-            Ver proyectos
+            {t("hero.viewProjects")}
           </Link>
           <a
             href={site.cvHref}
+            download
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong px-4 text-small text-content"
           >
-            Descargar CV
+            {t("hero.downloadCv")}
           </a>
         </div>
 

@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "title": "Ricardo González | Desarrollador de Software",
+    "description": "Portafolio de Ricardo González, Ingeniero Informático y desarrollador de software. Proyectos con Python, Django, React y bases de datos."
+  },
+  "header": {
+    "nav": "Principal",
+    "navMobile": "Principal (móvil)",
+    "downloadCv": "Descargar CV",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "toLight": "Cambiar a modo claro",
+    "toDark": "Cambiar a modo oscuro",
+    "language": "Idioma"
+  },
+  "hero": {
+    "model": "modelo",
+    "context": "contexto",
+    "suggested": "Preguntas sugeridas",
+    "viewProjects": "Ver proyectos",
+    "downloadCv": "Descargar CV"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "query": "mostrar proyectos --orden=impacto",
+    "resultCount_one": "{{count}} resultado",
+    "resultCount_other": "{{count}} resultados",
+    "allRepos": "Todos mis repositorios en GitHub",
+    "newTab": "(se abre en una pestaña nueva)",
+    "showing": "Mostrando {{name}}. {{status}}.",
+    "output": "salida",
+    "screenshotAlt": "Captura de {{name}}",
+    "screenshotPlaceholder": "[Captura de {{name}}]",
+    "technologies": "Tecnologías",
+    "viewDemo": "Ver demo",
+    "viewCode": "Ver código",
+    "readCase": "Leer caso de estudio"
+  },
+  "skills": {
+    "filterAll": "Todo",
+    "allHint": "Las {{total}} tecnologías",
+    "filterLabel": "Filtrar por nivel",
+    "mapLabel": "Tecnologías por área y nivel",
+    "tierLabel": "Tecnologías: {{level}}",
+    "all": "todas",
+    "showing": "Mostrando {{total}} tecnologías: {{what}}."
+  },
+  "experience": {
+    "epoch": "Época",
+    "log": "training.log",
+    "training": "entrenando",
+    "technologies": "Tecnologías",
+    "showing": "Mostrando {{label}}: {{role}}, {{org}}."
+  },
+  "contact": {
+    "newMessage": "nuevo mensaje",
+    "status": {
+      "idle": "listo",
+      "sending": "enviando…",
+      "sent": "entregado",
+      "error": "error"
+    },
+    "honeypot": "No rellenar:",
+    "name": "Tu nombre",
+    "namePlaceholder": "Cómo te llamas",
+    "email": "Tu correo",
+    "emailPlaceholder": "nombre@empresa.com",
+    "message": "Mensaje",
+    "messagePlaceholder": "Cuéntame sobre el rol o el proyecto",
+    "sending": "Enviando…",
+    "send": "Enviar mensaje",
+    "viewProjects": "Ver proyectos",
+    "another": "Escribir otro mensaje"
+  },
+  "footer": {
+    "built": "Hecho con React y Tailwind. Desplegado en Netlify.",
+    "backToTop": "Volver arriba"
+  },
+  "caseStudy": {
+    "breadcrumbs": "Migas de pan",
+    "projects": "proyectos",
+    "back": "Volver a proyectos",
+    "role": "rol",
+    "duration": "duración",
+    "stack": "stack",
+    "heroAlt": "Pantalla principal de {{name}}",
+    "heroPlaceholder": "[Captura principal: la pantalla más representativa]",
+    "problem": "El problema",
+    "architecture": "Arquitectura",
+    "architectureIntro": "Toca cada componente para ver por qué está ahí.",
+    "inspect": "inspeccionar",
+    "discarded": "alternativa descartada",
+    "decisions": "Decisiones técnicas",
+    "cost": "costo",
+    "results": "Resultado",
+    "resultsIntro": "Solo cifras reales y verificables. Donde no hay cifra, una frase concreta.",
+    "learned": "Lo que aprendí",
+    "different": "Lo que haría distinto",
+    "next": "Siguiente versión",
+    "training": "entrenando",
+    "progress": "Siguiente versión en progreso: {{done}} de {{total}}",
+    "moreProjects": "Más proyectos",
+    "nextOutput": "siguiente",
+    "pageTitle": "{{name}}: caso de estudio | Ricardo González",
+    "notFoundCrumb": "no encontrado",
+    "notFoundTab": "Caso no encontrado | Ricardo González",
+    "notFoundTitle": "Este caso de estudio no existe",
+    "notFoundText": "La dirección no coincide con ningún proyecto. Vuelve a la lista y elige uno.",
+    "viewProjects": "Ver proyectos"
+  }
+}

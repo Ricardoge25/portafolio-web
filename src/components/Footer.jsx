@@ -1,12 +1,24 @@
+import { useContent } from "../i18n/useContent";
+import { useTranslation } from "react-i18next";
+
 export default function Footer() {
+  const { t } = useTranslation();
+  const { site } = useContent();
+
   return (
-    <footer className="bg-shadow-4 text-shadow-1 py-6 px-4">
-      <div className="max-w-5xl mx-auto text-center">
-        <p className="text-sm md:text-base font-secondary leading-relaxed">
-          &copy; {new Date().getFullYear()} Ricardo González. Todos los derechos reservados.<br className="md:hidden" />
-          Desarrollado con <span className="text-red-500 text-lg">♥</span> usando React y Tailwind CSS.
-        </p>
+    <footer className="border-t border-line">
+      <div className="wrapper flex flex-col gap-3 py-6 text-small text-content-muted sm:flex-row sm:items-center sm:justify-between">
+        <span className="font-mono text-meta">
+          {site.name}, {new Date().getFullYear()}
+        </span>
+        <span>{t("footer.built")}</span>
+        <a
+          href="#"
+          className="inline-flex min-h-11 items-center text-content-soft transition-colors duration-150 ease-out hover:text-accent"
+        >
+          {t("footer.backToTop")}
+        </a>
       </div>
     </footer>
-  )
+  );
 }

@@ -1,33 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
-import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
-import { navItems, scrollOffset, site } from "../data/site";
+import { FiMenu, FiX } from "react-icons/fi";
+import { useContent } from "../i18n/useContent";
+import { useScrollProps } from "../hooks/useScrollProps";
+import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
+import { useTranslation } from "react-i18next";
 
 // Clases compartidas por los enlaces de la navegaci´n
 const linkClass = 
   "inline-flex min-h-11 cursor-pointer items-center text-small font-medium text-content transition-colors duration-150 ease-out hover:text-accent";
 
 export default function Header() {
-  const [darkMode, setDarkMode] = useState(() => 
-    document.documentElement.classList.contains("dark")
-  );
+  const scrollProps = useScrollProps();
+  const { t } = useTranslation();
+  const { site, navItems } = useContent();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleToggleTheme = () => {
-    const next = !darkMode;
-    const root = document.documentElement;
-
-    root.classList.toggle("dark", next);
-    root.classList.toggle("light", !next);
-    setDarkMode(next);    
-
-    // Solo se guarda cuando el usuario elige: sin elección se sigue al sistema
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      /* localStorage no disponible: el cambio vale solo para esta visita */
-    }
-  };
 
   // Escape cierra el menú móvil
   useEffect(() => {
@@ -43,21 +31,22 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-page/80 backdrop-blur">
       <div className="wrapper flex h-16 items-center justify-between lg:h-18">
         {/* LOGO */}
-        <a href="#" className="font-mono text-body font-bold text-content">
+        <a
+          href="#"
+          className="inline-flex min-h-11 items-center font-mono text-body font-bold text-content"
+        >
           {site.handle}
         </a>
 
         <div className="flex items-center gap-2 lg:gap-8">
           {/* NAVEGACIÓN DE ESCRITORIO */}
-          <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={t("header.nav")} className="hidden items-center gap-8 lg:flex">
             {navItems.map(({ label, to }) => (
               <Link
                 key={to}
                 to={to}
                 href={`#${to}`}
-                smooth
-                duration={600}
-                offset={scrollOffset}
+                {...scrollProps}
                 className={linkClass}
               >
                 {label}
@@ -65,33 +54,24 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* CAMBIO DE TEMA */}
-          <button
-            type="button"
-            onClick={handleToggleTheme}
-            aria-label={darkMode ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-content transition-colors duration-150 ease-out hover:bg-raised"
-          >
-            {darkMode ? (
-              <FiSun aria-hidden="true" className="text-lg" />
-            ) : (
-              <FiMoon aria-hidden="true" className="text-lg" />
-            )}
-          </button>
+          {/* IDIOMA Y TEMA */}
+          <LanguageToggle />
+          <ThemeToggle />
 
           {/* DESCARGAR CV (escritorio; en móvil va en el hero) */}
           <a
             href={site.cvHref}
+            download
             className="hidden min-h-11 items-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-5 text-small font-semibold text-on-gradient lg:inline-flex"
           >
-            Descargar CV
+            {t("header.downloadCv")}
           </a>
 
           {/* BOTÓN DEL MENÚ MÓVIL */}
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
             className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-content lg:hidden"
@@ -109,8 +89,8 @@ export default function Header() {
       {menuOpen && (
         <nav
           id="menu-movil"
-          aria-label="Principal (móvil)"
-          className="border-t border-line bg-page lg:hidden"
+          aria-label={t("header.navMobile")}
+          className="absolute inset-x-0 top-full border-y border-line bg-page lg:hidden"
         >
           <ul className="wrapper flex flex-col py-2">
             {navItems.map(({ label, to }) => (
@@ -118,9 +98,7 @@ export default function Header() {
                 <Link
                   to={to}
                   href={`#${to}`}
-                  smooth
-                  duration={600}
-                  offset={scrollOffset}
+                  {...scrollProps}
                   className={`${linkClass} w-full`}
                   onClick={() => setMenuOpen(false)}
                 >
