@@ -24,78 +24,86 @@
 // DATOS DE EJEMPLO: los corchetes marcan lo que falta reemplazar.
 export const caseStudies = {
   "habit-tracker": {
-    role: "[Diseño, backend y despliegue]",
-    duration: "[N meses, en uso desde año]",
-    image: null,
+    role: "Proyecto individual: producto, backend, frontend, CI y despliegue",
+    duration: "14 meses de desarrollo, en uso desde [09/2026]",
+    image: "/projects/habit-tracker-home.webp",
     problem: {
-      text: "[Qué situación real existía antes del proyecto, a quién afectaba y por qué las soluciones existentes no servían.]",
+      text: "Quería sostener hábitos que no son diarios, como entrenar tres veces por semana, y las apps que probé solo medían rachas diarias: un día fallado borraba semanas de progreso. Construí una herramienta propia que entiende metas semanales y mensuales, tolera un fallo aislado y premia la constancia con XP y niveles.",
       constraints:
-        "[Restricciones con las que trabajaste: tiempo, presupuesto, equipo, infraestructura disponible. Las restricciones explican tus decisiones.]",
+        "Un solo desarrollador, presupuesto cero y planes gratuitos: Render no ejecuta migraciones al desplegar, así que las aplico a mano en Supabase antes de cada merge. Además, todas las fechas se calculan en la zona horaria de Bogotá.",
     },
     architecture: {
-      host: "docker, [hosting]",
+      host: "Docker · Render, Netlify y Supabase",
       client: {
         id: "cliente",
         kind: "cliente",
         name: "React + Tailwind",
-        why: "[Por qué este frontend: qué necesitaba la interfaz y qué te dio React.]",
-        alt: "[Otra opción que evaluaste]",
+        why: "La interfaz cambia con cada acción (marcar, sumar progreso, subir de nivel) y debe funcionar primero en el móvil. Una SPA en React consume la misma API que podría usar una futura app nativa.",
+        alt: "Plantillas de Django renderizadas en el servidor  ",
       },
       api: {
         id: "api",
         kind: "api",
         name: "Django + DRF",
-        why: "[Por qué este backend: autenticación, admin, ORM, velocidad de desarrollo.]",
-        alt: "[Otra opción que evaluaste]",
+        why: "El ORM y las restricciones del modelo protegen las reglas de negocio, el admin sirve para revisar datos y SimpleJWT resuelve la autenticación con revocación de tokens. Además, es el stack que mejor domino.",
+        alt: "FastAPI",
       },
       services: [
         {
           id: "datos",
           kind: "datos",
           name: "PostgreSQL",
-          why: "[Por qué esta base de datos: relaciones, integridad, consultas.]",
-          alt: "[Otra opción que evaluaste]",
+          why: "Las reglas viven en la base de datos: restricciones únicas parciales (un solo progreso global por usuario), límites de meta por frecuencia y bloqueos de fila para que marcar un hábito sea atómico.",
+          alt: "SQLite",
         },
         {
-          id: "servicio",
+          id: "ci",
           kind: "servicio",
-          name: "[Servicio externo]",
-          why: "[Qué servicio externo usa (correo, pagos, almacenamiento) y por qué.]",
-          alt: "[Otra opción que evaluaste]",
+          name: "GitHub Actions",
+          why: "Cada PR ejecuta las pruebas contra PostgreSQL 15 y comprueba que no falten migraciones. Las ramas protegidas impiden mergear con el CI en rojo.",
+          alt: "Probar solo en local antes de cada despliegue",
         },
       ],
     },
     decisions: [
       {
-        title: "[Decisión 1: por ejemplo, separar frontend y API]",
-        why: "[Qué problema resolvía y qué ganaste.]",
-        cost: "[Qué sacrificaste a cambio.]",
+        title: "Separar la API y el frontend",
+        why: "Se despliegan y versionan por separado, y la API queda lista para una app móvil sin reescribir el backend.",
+        cost: "Configurar CORS y JWT, mantener dos pipelines y respetar un orden de despliegue: primero el backend, luego el frontend.",
       },
       {
-        title: "[Decisión 2: por ejemplo, contenedores con Docker]",
-        why: "[Qué problema resolvía y qué ganaste.]",
-        cost: "[Qué sacrificaste a cambio.]",
+        title: "El servidor calcula XP, rachas y bonus",
+        why: "Hay una sola fuente de verdad y el cliente no puede manipular su progreso. Cada registro guarda el XP que otorgó, así que al desmarcarlo se resta exactamente lo mismo.",
+        cost: "El frontend vuelve a pedir los datos después de cada acción y el endpoint del día concentra más lógica.",
       },
       {
-        title: "[Decisión 3: por ejemplo, cómo despliegas]",
-        why: "[Qué problema resolvía y qué ganaste.]",
-        cost: "[Qué sacrificaste a cambio.]",
+        title: "Cierre de sesión real con revocación de tokens",
+        why: "Al salir, el refresh token queda revocado en el servidor, no solo borrado del navegador.",
+        cost: "El access token ya emitido sigue siendo válido hasta 30 minutos, una limitación documentada con una prueba, y la tabla de tokens crece con cada inicio de sesión.",
       },
     ],
     results: [
-      { value: "[dato real]", label: "[Por ejemplo: tiempo que ahorra cada día]" },
-      { value: "[dato real]", label: "[Por ejemplo: usuarios o registros]" },
-      { value: "[dato real]", label: "[Por ejemplo: disponibilidad]" },
+      { value: "233", label: "pruebas automatizadas (170 en el backend y 63 en el frontend), ejecutadas en CI" },
+      { value: "v0.3.1", label: "versión en producción, publicada por releases en los dos repos" },
+      { value: "A diario", label: "la uso yo mismo desde [⚠️ mes y año]" },
     ],
     shots: [
-      { src: null, alt: "[Describe la captura]", caption: "[Captura secundaria: un flujo clave]" },
-      { src: null, alt: "[Describe la captura]", caption: "[Captura en móvil, si aplica]" },
+      {
+        src: null,
+        alt: "Panel del día con los hábitos, la racha de cada uno y la tarjeta de nivel y XP",
+        caption: "El panel del día: el servidor calcula periodo, racha y riesgo.",
+      },
+      {
+        src: null,
+        alt: "Vista móvil con el formulario de un hábito abierto como hoja inferior",
+        caption: "Diseño mobile first: los formularios se abren como hoja inferior.",
+      },
     ],
     learned: {
       different:
-        "[Una decisión que hoy cambiarías y por qué. Reconocerlo demuestra criterio.]",
-      next: "[Qué viene: por ejemplo, integrar un modelo de IA para X.]",
-      progress: 6,
+        "Pondría las reglas en la base de datos desde el primer día. Que en SQL NULL sea distinto de NULL me dejó progresos globales duplicados y emails vacíos que tuve que limpiar después. También guardaría el día de cada registro como fecha y no como fecha y hora.",
+      next: "Rotar el refresh token coordinando las pestañas, ejecutar las migraciones automáticamente al desplegar y añadir recordatorios.", // ⚠️ ¿algo de IA?
+      progress: 6, // ⚠️ ¿qué representa?
     },
   },
 };

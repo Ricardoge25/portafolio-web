@@ -17,7 +17,9 @@
 //   stack         Lista de tecnologías.
 //   image         Ruta de la captura o null.
 //   demoUrl       URL completa (https://...) o null. Con null no hay "Ver demo".
-//   repoUrl       URL completa del repositorio.
+//   repoUrl       URL completa del repositorio o null. Con null no hay "Ver código"
+//                 (repositorio privado). Un proyecto puede no tener demo ni
+//                 repositorio: se muestra igual, solo con su captura y su texto.
 //   featured      true en UN solo proyecto: el destacado.
 //   hasCaseStudy  true si existe su caso en src/data/caseStudies.js.
 
@@ -30,59 +32,62 @@ export const projectTypes = {
 // DATOS DE EJEMPLO: los corchetes marcan lo que falta reemplazar.
 export const projects = [
   {
-    slug: "proyecto-produccion",
-    name: "[Proyecto en producción]",
+    slug: "habit-tracker",
+    name: "Habit Tracker",
     type: "produccion",
     status: "En producción, lo uso a diario",
-    summary: "[Una línea: qué resuelve]",
+    summary: "Seguimiento de hábitos con rachas, XP y niveles.",
     description:
-      "[Qué problema resuelve, para quién y qué decisión técnica tomaste. Dos o tres líneas.]",
-    stack: ["Django", "DRF", "React", "PostgreSQL", "Docker"],
-    image: null,
-    demoUrl: "https://example.com",
-    repoUrl: "https://github.com/Ricardoge25",
+      "Aplicación para registrar hábitos diarios, semanales y mensuales, con rachas, XP y niveles que premian la constancia; la uso todos los días. Separé la API (Django REST Framework con autenticación JWT) del frontend en React para desplegarlos por separado en Render y Netlify, con PostgreSQL en Supabase y pruebas automatizadas en GitHub Actions.",
+    stack: ["Django", "DRF", "React", "Tailwind CSS", "PostgreSQL", "Docker", "GitHub Actions"],
+    image: "/projects/habit-tracker.webp",
+    demoUrl: "https://my-habitflow-app.netlify.app",
+    repoUrl: "https://github.com/Ricardoge25/Habit-Tracker",
     featured: true,
     hasCaseStudy: true,
   },
   {
-    slug: "proyecto-2",
-    name: "[Proyecto 2]",
-    type: "personal",
-    summary: "[Una línea: qué resuelve]",
+    slug: "eliza-producciones",
+    name: "Eliza Producciones Portafolio",
+    type: "produccion",
+    status: "Publicado para una clienta",
+    summary: "Portafolio web para una comunicadora audiovisual.",
     description:
-      "[Qué problema resuelve, para quién y qué decisión técnica tomaste. Dos o tres líneas.]",
-    stack: ["Django", "DRF", "PostgreSQL"],
-    image: null,
-    demoUrl: null,
-    repoUrl: "https://github.com/Ricardoge25",
+      "Sitio para que una comunicadora audiovisual de Medellín presente sus proyectos, servicios y testimonios a posibles clientes. Separé todo el contenido en archivos de datos, así que agregar un proyecto o un servicio no exige tocar los componentes, y cada proyecto se abre en un modal con sus premios y enlaces.",
+    stack: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+    image: "/projects/eliza-producciones.webp",
+    demoUrl: "https://elizaproducciones.netlify.app",
+    repoUrl: null,
     featured: false,
     hasCaseStudy: false,
   },
   {
-    slug: "proyecto-3",
-    name: "[Proyecto 3]",
-    type: "personal",
-    summary: "[Una línea: qué resuelve]",
-    description:
-      "[Qué problema resuelve, para quién y qué decisión técnica tomaste. Dos o tres líneas.]",
-    stack: ["React", "Tailwind CSS"],
-    image: null,
-    demoUrl: null,
-    repoUrl: "https://github.com/Ricardoge25",
-    featured: false,
-    hasCaseStudy: false,
-  },
-  {
-    slug: "proyecto-4",
-    name: "[Proyecto 4]",
+    slug: "intranote",
+    name: "IntraNote",
     type: "curso",
-    summary: "[Una línea: qué resuelve]",
+    status: "Proyecto de grado para Comware S.A.",
+    summary: "Gestión centralizada de incidentes y notas operativas.",
     description:
-      "[Qué problema resuelve, para quién y qué decisión técnica tomaste. Dos o tres líneas.]",
-    stack: ["Node.js", "Express"],
-    image: null,
+      "Aplicación web interna, desarrollada como proyecto de grado para Comware S.A., que reúne en una sola plataforma los incidentes de servicio de los clientes (servicio, contacto e IP) y las notas operativas del equipo, con acceso solo para usuarios autenticados. La organicé en apps de Django separadas por dominio, con vistas basadas en clases, y la preparé para producción con Gunicorn y WhiteNoise.",
+    stack: ["Django", "PostgreSQL", "Bootstrap", "JavaScript"],
+    image: "/projects/intranote.webp",
     demoUrl: null,
-    repoUrl: "https://github.com/Ricardoge25",
+    repoUrl: null,
+    featured: false,
+    hasCaseStudy: false,
+  },
+  {
+    slug: "finance-tracker",
+    name: "Finance Tracker",
+    type: "personal",
+    status: "Proyecto personal, en desarrollo",
+    summary: "Cuentas, gastos y transferencias con trazabilidad completa.",
+    description:
+      "Aplicación para llevar cuentas, ingresos, gastos y transferencias, con un dashboard de gráficas. En la API, cada movimiento actualiza el saldo dentro de una transacción con bloqueo de fila, y los montos no se editan: se corrigen con una reversión que conserva el historial, como en un libro contable.",
+    stack: ["Next.js", "Node.js", "Express", "PostgreSQL", "shadcn/ui", "Recharts"],
+    image: "/projects/finance-tracker.webp",
+    demoUrl: null,
+    repoUrl: "https://github.com/Ricardoge25/Finance-Tracker",
     featured: false,
     hasCaseStudy: false,
   },
