@@ -1,6 +1,7 @@
 // Traducción al inglés de src/data/projects.js.
 // Va por `slug`: solo los textos (name, status, summary, description).
 // Un proyecto sin traducción aquí se muestra en español.
+// Si cambias un slug en projects.js, cambia también su clave aquí.
 
 export const projectTypesEn = {
   produccion: { label: "in production", status: "In production" },
@@ -10,28 +11,28 @@ export const projectTypesEn = {
 
 export const projectsEn = {
   "habit-tracker": {
-    name: "[Production project]",
     status: "In production, I use it daily",
-    summary: "[One line: what it solves]",
+    summary: "Habit tracking with streaks, XP and levels.",
     description:
-      "[What problem it solves, for whom and what technical decision you made. Two or three lines.]",
+      "An app to log daily, weekly and monthly habits, with streaks, XP and levels that reward consistency; I use it every day. I split the API (Django REST Framework with JWT authentication) from the React frontend so they deploy separately on Render and Netlify, with PostgreSQL on Supabase and automated tests on GitHub Actions.",
   },
-  "proyecto-2": {
-    name: "[Project 2]",
-    summary: "[One line: what it solves]",
+  "eliza-producciones": {
+    name: "Eliza Producciones Portfolio",
+    status: "Published for a client",
+    summary: "Portfolio website for an audiovisual communicator.",
     description:
-      "[What problem it solves, for whom and what technical decision you made. Two or three lines.]",
+      "A site where an audiovisual communicator from Medellín presents her projects, services and testimonials to potential clients. I moved all the content into data files, so adding a project or a service doesn't require touching the components, and each project opens in a modal with its awards and links.",
   },
-  "proyecto-3": {
-    name: "[Project 3]",
-    summary: "[One line: what it solves]",
+  intranote: {
+    status: "Degree project for Comware S.A.",
+    summary: "Centralized management of incidents and operational notes.",
     description:
-      "[What problem it solves, for whom and what technical decision you made. Two or three lines.]",
+      "An internal web app, built as a degree project for Comware S.A., that brings the clients' service incidents (service, contact and IP) and the team's operational notes into a single platform, with access only for authenticated users. I organized it into Django apps split by domain, using class-based views, and prepared it for production with Gunicorn and WhiteNoise.",
   },
-  "proyecto-4": {
-    name: "[Project 4]",
-    summary: "[One line: what it solves]",
+  "finance-tracker": {
+    status: "Personal project, in development",
+    summary: "Accounts, expenses and transfers with full traceability.",
     description:
-      "[What problem it solves, for whom and what technical decision you made. Two or three lines.]",
+      "An app to manage accounts, income, expenses and transfers, with a dashboard of charts. In the API, every movement updates the balance inside a transaction with row locking, and amounts are never edited: they are corrected with a reversal that keeps the history, as in an accounting ledger.",
   },
 };
