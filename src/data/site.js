@@ -4,7 +4,7 @@ export const site = {
   handle: "RAGE",
   role: "Full Stack Developer construyendo el camino hacia AI Engineer. Python, Django y React en producción; implementando IA en cada nuevo proyecto.",
   modelLabel: "ricardo-gonzalez-v2",
-  contextLabel: "3 años",
+  contextLabel: "2 años",
   cvHref: "#",
   githubUrl: "https://github.com/Ricardoge25",
 };
@@ -15,9 +15,9 @@ export const contact = {
   title: "Hablemos",
   text: "Busco mi próximo rol como desarrollador full stack, en Colombia o en remoto. Respondo en menos de un día.",
   links: [
-    { label: "[tu@correo.com]", href: "#" },
+    { label: "gonzalezricardo161@gmail.com", href: "mailto:gonzalezricardo161@gmail.com" },
     { label: "github.com/Ricardoge25", href: site.githubUrl },
-    { label: "linkedin.com/in/[usuario]", href: "#" },
+    { label: "linkedin.com/in/ricardogonzalez-dev", href: "https://www.linkedin.com/in/ricardogonzalez-dev/" },
   ],
   cvs: [
     { label: "CV en español", href: site.cvHref },

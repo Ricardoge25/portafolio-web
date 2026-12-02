@@ -1,6 +1,8 @@
 // Traducción al inglés de src/data/experience.js.
-// Las épocas van por `id`. El arreglo `log` se fusiona por POSICIÓN: mantén
-// el mismo número de líneas que en español. El `stack` no se traduce.
+// Las épocas van por `id`. Los arreglos (`log` y `stack`) se fusionan por
+// POSICIÓN: mantén el mismo número de elementos que en español. Si un
+// elemento del `stack` es un nombre propio (Python, Django...), repítelo igual.
+// Si cambias un `id` en español, cámbialo también aquí.
 
 export const experienceIntroEn = {
   title: "Experience",
@@ -17,48 +19,78 @@ export const logMarksEn = {
 
 export const epochsEn = {
   formacion: {
-    when: "[Years]",
-    role: "[Education]",
-    org: "[Institution]",
-    learn: "[What you studied and the base it gave you.]",
+    role: "Computer Engineering",
+    learn:
+      "The degree gave me the foundation to understand how software works on the inside: from logic and algorithms to database design, networks and distributed systems. I also learned to treat a project as a complete cycle, with requirements, design, testing and iterative deliveries with Scrum and Kanban, and I applied it with a real client in my degree project for Comware S.A.",
     log: [
-      { text: "[Degree or program]" },
-      { text: "[Outstanding academic project]" },
-      { text: "[Course or certification]" },
+      { text: "Computer Engineer, 2026" },
+      { text: "Programming logic, algorithms and data structures" },
+      { text: "Object-oriented programming with Java and Python" },
+      { text: "Relational database modeling and design with SQL" },
+      { text: "NoSQL databases with MongoDB" },
+      { text: "Software engineering: requirements gathering, UML and design patterns" },
+      { text: "Software testing: unit and integration tests and test cases" },
+      { text: "Project life cycle with Scrum and Kanban" },
+      { text: "Networks, operating systems and distributed systems" },
     ],
   },
-  telecom: {
-    when: "[Year – year]",
-    role: "[Role]",
-    org: "[Telecommunications company]",
-    learn: "[What you learned working in a large environment.]",
+  comware: {
+    role: "Level 1 Support Technician",
+    learn:
+      "I learned what an incident looks like from the client's side: diagnosing with method, communicating clearly and solving under time pressure. With IntraNote I went through the complete life cycle of a system for the first time, from planning and development all the way to production, solving a problem I knew first-hand.",
+    stack: [
+      "TCP/IP networking",
+      "Telecom equipment",
+      "Python",
+      "Django",
+      "HTML",
+      "Bootstrap",
+      "PostgreSQL",
+      "Render",
+    ],
     log: [
-      { text: "[Main responsibility]" },
-      { text: "[Concrete achievement, with a result]" },
-      { text: "[Another achievement or improvement]" },
+      { text: "Level 1 support for enterprise clients of the ISP Tigo" },
+      { text: "Diagnosis and repair of network and telecommunications equipment faults" },
+      { text: "Ticket-based incident management, with escalation to level 2 and follow-up until closure" },
+      { text: "Direct customer support: explaining and solving technical faults in plain language" },
+      { text: "I built IntraNote to centralize incidents and operational notes, from planning to production" },
     ],
   },
-  agencia: {
-    when: "[Year – today]",
-    role: "[Role]",
-    org: "[Development agency]",
-    learn: "[What you learned delivering projects for clients.]",
+  projectcero: {
+    role: "Python - Odoo Developer",
+    org: "ProjectCero, development and implementation agency",
+    learn:
+      "Being the only developer forced me to answer for everything: understanding what the client asked for, proposing the solution, building it and maintaining it. Migrating between Odoo versions taught me to plan changes on real data carefully, and the Salesforce integration taught me to design how two systems that weren't built to understand each other communicate.",
+    stack: [
+      "Python",
+      "Odoo",
+      "SQL",
+      "PostgreSQL",
+      "XML",
+      "REST APIs",
+      "JavaScript",
+      "Salesforce",
+    ],
     log: [
-      { text: "[Main responsibility]" },
-      { text: "[Concrete achievement, with a result]" },
-      { text: "[Relevant implementation or client]" },
+      { text: "The agency's only developer, in charge of the technical solutions for clients" },
+      { text: "Database migrations between Odoo versions (v12 to v19)" },
+      { text: "Custom Odoo module that receives Salesforce data through an API for an international client" },
+      { text: "Odoo automations for the clients' business processes" },
+      { text: "Requirements gathering and solution proposals directly with the clients" },
     ],
   },
   "ai-engineering": {
-    when: "now",
-    role: "AI Engineering",
+    when: "2026 – today",
     org: "Ongoing learning",
     learn:
-      "Taking what I already know how to build toward AI products, on a solid cloud and infrastructure base.",
+      "I'm taking my full stack foundation toward AI and the cloud, with the same method as always: learning each technology by building something real, with tests, CI and documented decisions. My goal is to design applications that integrate language models in a useful and measurable way, and deploy them with good infrastructure practices.",
     log: [
-      { text: "AWS Cloud Practitioner, in preparation" },
-      { text: "Node, Express and Next.js" },
-      { text: "Integrating LLMs into my projects" },
+      { text: "Habit Tracker v0.3.1 in production: 233 automated tests and CI in two repos" },
+      { text: "Building CareerPilot: an AI job-search copilot (Spring Boot, Spring AI and Angular)" },
+      { text: "Next CareerPilot milestone: embeddings with pgvector and explained semantic matching against the CV" },
+      { text: "Preparing for the AWS Cloud Practitioner certification" },
+      { text: "Expanding my stack: Java and Spring Boot, Angular with TypeScript, Node.js and Next.js" },
+      { text: "Architecture decisions documented in ADRs and AI-assisted development with versioned context" },
     ],
   },
 };

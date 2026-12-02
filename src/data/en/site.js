@@ -4,17 +4,14 @@
 
 export const siteEn = {
   role: "Full Stack Developer on the path to AI Engineer. Python, Django and React in production; building AI into every new project.",
-  contextLabel: "3 years",
+  contextLabel: "2 years",
 };
 
 export const contactEn = {
   title: "Let's talk",
   text: "I'm looking for my next role as a full stack developer, in Colombia or remote. I reply within a day.",
-  links: [
-    { label: "[you@email.com]" },
-    {}, // GitHub: igual en los dos idiomas
-    { label: "linkedin.com/in/[username]" },
-  ],
+  // Correo, GitHub y LinkedIn: iguales en los dos idiomas (salen del español)
+  links: [{}, {}, {}],
   cvs: [{ label: "CV in Spanish" }, { label: "CV in English" }],
   success:
     "Message received. I'll reply within a day at the email you left. In the meantime, have a look at my projects.",

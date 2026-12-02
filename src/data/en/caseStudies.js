@@ -67,7 +67,7 @@ export const caseStudiesEn = {
         value: "v0.3.1",
         label: "version in production, published through releases in both repos",
       },
-      { value: "Daily", label: "I use it myself since [⚠️ month and year]" },
+      { value: "Daily", label: "I use it myself since [09/2026]" },
     ],
     shots: [
       {
