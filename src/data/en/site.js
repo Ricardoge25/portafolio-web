@@ -5,6 +5,8 @@
 export const siteEn = {
   role: "Full Stack Developer on the path to AI Engineer. Python, Django and React in production; building AI into every new project.",
   contextLabel: "2 years",
+  // El botón "Descargar CV" de la barra y del hero entrega el CV del idioma activo
+  cvHref: "/cv-ricardo-gonzalez-en.pdf",
 };
 
 export const contactEn = {

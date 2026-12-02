@@ -50,7 +50,7 @@ export default function Contact() {
           <ul className="flex flex-wrap gap-3">
             {contact.cvs.map(({ label, href }) => (
               <li key={label}>
-                <a href={href} className={PILL}>
+                <a href={href} download className={PILL}>
                   {label}
                 </a>
               </li>

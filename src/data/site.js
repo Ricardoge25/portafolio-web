@@ -5,7 +5,7 @@ export const site = {
   role: "Full Stack Developer construyendo el camino hacia AI Engineer. Python, Django y React en producción; implementando IA en cada nuevo proyecto.",
   modelLabel: "ricardo-gonzalez-v2",
   contextLabel: "2 años",
-  cvHref: "#",
+  cvHref: "/cv-ricardo-gonzalez-es.pdf",
   githubUrl: "https://github.com/Ricardoge25",
 };
 
@@ -21,7 +21,7 @@ export const contact = {
   ],
   cvs: [
     { label: "CV en español", href: site.cvHref },
-    { label: "CV in English", href: "#" },
+    { label: "CV in English", href: "/cv-ricardo-gonzalez-en.pdf" },
   ],
   success:
     "Mensaje recibido. Te respondo en menos de un día en el correo que dejaste. Mientras tanto, puedes revisar mis proyectos.",

@@ -111,6 +111,7 @@ export default function Hero() {
           </Link>
           <a
             href={site.cvHref}
+            download
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong px-4 text-small text-content"
           >
             {t("hero.downloadCv")}

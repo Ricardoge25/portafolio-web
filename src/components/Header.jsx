@@ -61,6 +61,7 @@ export default function Header() {
           {/* DESCARGAR CV (escritorio; en móvil va en el hero) */}
           <a
             href={site.cvHref}
+            download
             className="hidden min-h-11 items-center rounded-full bg-linear-to-r from-gradient-start to-gradient-end px-5 text-small font-semibold text-on-gradient lg:inline-flex"
           >
             {t("header.downloadCv")}

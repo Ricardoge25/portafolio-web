@@ -70,7 +70,7 @@ export const epochs = [
   {
     id: "projectcero",
     when: "[10/2025] – [10/2026]",
-    role: "Desarrollado Python - Odoo",
+    role: "Desarrollador Python - Odoo",
     org: "ProjectCero, agencia de desarrollo e implementación",
     learn: "Ser el único desarrollador me obligó a responder por todo: entender lo que pedía el cliente, proponer la solución, construirla y sostenerla. Las migraciones entre versiones de Odoo me enseñaron a planear con cuidado los cambios sobre datos reales, y la integración con Salesforce, a diseñar cómo se comunican dos sistemas que no fueron hechos para entenderse.",
     stack: ["Python", "Odoo", "SQL", "PostgreSQL", "XML", "APIs REST", "JavaScript", "Salesforce"],
